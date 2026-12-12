@@ -76,15 +76,23 @@ export function CustomCursor() {
       }
     };
 
+    const onScrollHide = () => {
+      onClearLabel();
+      if (visibleRef.current) {
+        visibleRef.current = false;
+        setOpacity('0');
+      }
+    };
+
     window.addEventListener('mousemove', onMove, { passive: true });
     window.addEventListener('mousedown', onClearLabel, { passive: true });
-    window.addEventListener('scroll', onClearLabel, { passive: true });
+    window.addEventListener('wheel', onScrollHide, { passive: true });
     document.addEventListener('mouseleave', onLeave);
 
     return () => {
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('mousedown', onClearLabel);
-      window.removeEventListener('scroll', onClearLabel);
+      window.removeEventListener('wheel', onScrollHide);
       document.removeEventListener('mouseleave', onLeave);
     };
   }, [isEnabled]);

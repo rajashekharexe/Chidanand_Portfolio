@@ -4,9 +4,12 @@ import { SmoothScroll } from './components/SmoothScroll';
 import { Preloader } from './components/Preloader';
 import { CustomCursor } from './components/CustomCursor';
 import { Navbar } from './components/Navbar';
+import { ChapterRail } from './components/ChapterRail';
 import { HeroSection } from './components/HeroSection';
 import { MetricsMarquee } from './components/MetricsMarquee';
 import { PhilosophySection } from './components/PhilosophySection';
+import { TeachingOdysseySection } from './components/TeachingOdysseySection';
+import { LiteraryCanonSection } from './components/LiteraryCanonSection';
 import { CoursesBentoSection } from './components/CoursesBentoSection';
 import { ArchiveLedgerSection } from './components/ArchiveLedgerSection';
 import { EvaluationRegisterSection } from './components/EvaluationRegisterSection';
@@ -33,14 +36,19 @@ export default function App() {
         {/* Zero-Re-Render Custom Cursor */}
         <CustomCursor />
 
-        {/* Persistent Navigation */}
+        {/* Persistent Balanced Rounded Capsule Header */}
         <Navbar onOpenDossier={() => setDossierOpen(true)} />
+
+        {/* Right-Margin Quick Chapter Index Rail (2XL Desktop) */}
+        <ChapterRail />
 
         {/* Main Narrative Experience */}
         <main id="main-content">
           <HeroSection ready={heroReady} onOpenDossier={() => setDossierOpen(true)} />
           <MetricsMarquee />
           <PhilosophySection />
+          <TeachingOdysseySection />
+          <LiteraryCanonSection />
           <CoursesBentoSection />
           <ArchiveLedgerSection />
           <EvaluationRegisterSection />

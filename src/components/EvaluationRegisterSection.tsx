@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ClipboardCheck, Download, Plus, Search, Trash2, UserPlus } from 'lucide-react';
+import { ClipboardCheck, Download, Plus, Printer, Search, Trash2, UserPlus } from 'lucide-react';
+import { KineticHeading } from './KineticHeading';
 import { soundEngine } from '../utils/soundEngine';
 
 const STORAGE_KEY = 'chidanand-navi-evaluations';
@@ -102,6 +103,46 @@ export function EvaluationRegisterSection() {
       return acc + ia + ev.theory;
     }, 0);
     return (sum / evaluations.length).toFixed(1);
+  }, [evaluations]);
+
+  const cohortAnalytics = useMemo(() => {
+    if (evaluations.length === 0) {
+      return {
+        iaAvg: '0.0',
+        theoryAvg: '0.0',
+        distinctions: 0,
+        counts: { 'A+': 0, A: 0, B: 0, C: 0, F: 0 } as Record<'A+' | 'A' | 'B' | 'C' | 'F', number>,
+      };
+    }
+
+    let iaSum = 0;
+    let theorySum = 0;
+    let distinctions = 0;
+    const counts: Record<'A+' | 'A' | 'B' | 'C' | 'F', number> = {
+      'A+': 0,
+      A: 0,
+      B: 0,
+      C: 0,
+      F: 0,
+    };
+
+    for (const ev of evaluations) {
+      const ia =
+        ev.iaFirst + ev.iaSecond + ev.iaAssignment + ev.iaNotes + ev.iaAttendance + ev.iaBehaviour;
+      const grand = ia + ev.theory;
+      iaSum += ia;
+      theorySum += ev.theory;
+      const label = gradeFor(grand).label as 'A+' | 'A' | 'B' | 'C' | 'F';
+      counts[label] += 1;
+      if (label === 'A+' || label === 'A') distinctions += 1;
+    }
+
+    return {
+      iaAvg: (iaSum / evaluations.length).toFixed(1),
+      theoryAvg: (theorySum / evaluations.length).toFixed(1),
+      distinctions,
+      counts,
+    };
   }, [evaluations]);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -234,14 +275,14 @@ export function EvaluationRegisterSection() {
       }}
     >
       <div className="atelier-container">
-        <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <KineticHeading className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <div className="mb-4 flex items-center gap-3">
               <span
                 className="font-editorial-mono text-xs tracking-[0.2em] uppercase"
                 style={{ color: 'var(--accent-vermilion)' }}
               >
-                04 / Classroom Evaluation Studio
+                06 / Classroom Evaluation Studio
               </span>
               <span className="h-px w-16" style={{ backgroundColor: 'var(--hairline-strong)' }} />
             </div>
@@ -257,7 +298,7 @@ export function EvaluationRegisterSection() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <div
               className="rounded-full border px-4 py-2 font-editorial-mono text-xs"
               style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--hairline)' }}
@@ -268,17 +309,73 @@ export function EvaluationRegisterSection() {
               </strong>
             </div>
             {evaluations.length > 0 && (
-              <button
-                type="button"
-                onClick={exportCsv}
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--hairline-strong)] px-4 py-2 font-editorial-mono text-xs uppercase tracking-wider text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-stone)]"
-              >
-                <Download className="h-3.5 w-3.5" />
-                <span>Export CSV</span>
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--hairline-strong)] px-3.5 py-2 font-editorial-mono text-xs uppercase tracking-wider text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-stone)]"
+                >
+                  <Printer className="h-3.5 w-3.5" />
+                  <span>Print</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={exportCsv}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--hairline-strong)] px-3.5 py-2 font-editorial-mono text-xs uppercase tracking-wider text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-stone)]"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span>Export CSV</span>
+                </button>
+              </>
             )}
           </div>
-        </div>
+        </KineticHeading>
+
+        {/* Live Cohort Analytics Strip (visible when entries exist) */}
+        {evaluations.length > 0 && (
+          <div className="mb-8 grid grid-cols-1 gap-4 rounded-3xl border p-5 md:grid-cols-12 md:items-center" style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--hairline)' }}>
+            <div className="grid grid-cols-3 gap-4 md:col-span-6">
+              <div>
+                <span className="block font-editorial-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">IA Mean</span>
+                <span className="font-editorial-display text-xl font-semibold text-[var(--ink-primary)] tabular-nums">{cohortAnalytics.iaAvg} <span className="text-xs font-normal text-[var(--ink-muted)]">/ 30</span></span>
+              </div>
+              <div>
+                <span className="block font-editorial-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">Theory Mean</span>
+                <span className="font-editorial-display text-xl font-semibold text-[var(--ink-primary)] tabular-nums">{cohortAnalytics.theoryAvg} <span className="text-xs font-normal text-[var(--ink-muted)]">/ 70</span></span>
+              </div>
+              <div>
+                <span className="block font-editorial-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">A+ / A Honors</span>
+                <span className="font-editorial-display text-xl font-semibold tabular-nums" style={{ color: 'var(--accent-vermilion)' }}>{cohortAnalytics.distinctions}</span>
+              </div>
+            </div>
+
+            <div className="md:col-span-6">
+              <div className="mb-1.5 flex items-center justify-between font-editorial-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">
+                <span>Grade Distribution</span>
+                <span>
+                  A+:{cohortAnalytics.counts['A+']} · A:{cohortAnalytics.counts.A} · B:{cohortAnalytics.counts.B} · C:{cohortAnalytics.counts.C} · F:{cohortAnalytics.counts.F}
+                </span>
+              </div>
+              <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-stone)]">
+                {(['A+', 'A', 'B', 'C', 'F'] as const).map((g) => {
+                  const pct = (cohortAnalytics.counts[g] / evaluations.length) * 100;
+                  if (pct <= 0) return null;
+                  const bg =
+                    g === 'A+'
+                      ? 'var(--accent-vermilion)'
+                      : g === 'A'
+                        ? 'var(--accent-bronze)'
+                        : g === 'B'
+                          ? 'var(--ink-primary)'
+                          : g === 'C'
+                            ? 'var(--ink-secondary)'
+                            : 'oklch(55% 0.16 20)';
+                  return <div key={g} style={{ width: `${pct}%`, backgroundColor: bg }} title={`${g}: ${cohortAnalytics.counts[g]}`} />;
+                })}
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Marks Entry Form Card */}
         <form
@@ -504,7 +601,7 @@ export function EvaluationRegisterSection() {
             </div>
           ) : (
             <div className="overflow-x-auto" data-lenis-prevent>
-              <table className="w-full min-w-[1080px] border-collapse font-editorial-mono text-xs">
+              <table className="w-full min-w-[1140px] border-collapse font-editorial-mono text-xs whitespace-nowrap">
                 <thead>
                   <tr className="border-b text-left uppercase tracking-wider" style={{ borderColor: 'var(--hairline)', color: 'var(--ink-muted)' }}>
                     <th className="px-4 py-3.5">#</th>

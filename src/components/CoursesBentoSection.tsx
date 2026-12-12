@@ -5,6 +5,7 @@ import { ArrowUpRight, BookMarked, CheckCircle2, ClipboardList, Clock, Graduatio
 import { PORTFOLIO_DATA, type CourseItem } from '../data/portfolioData';
 import { MagneticButton } from './MagneticButton';
 import { useSmoothScroll } from './SmoothScroll';
+import { KineticHeading } from './KineticHeading';
 import { soundEngine } from '../utils/soundEngine';
 
 const CATEGORIES = ['All', 'BBA', 'BCA', 'Pedagogy'] as const;
@@ -47,14 +48,14 @@ export function CoursesBentoSection() {
       }}
     >
       <div className="atelier-container">
-        <div className="mb-14 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <KineticHeading className="mb-14 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div>
             <div className="mb-4 flex items-center gap-3">
               <span
                 className="font-editorial-mono text-xs tracking-[0.2em] uppercase"
                 style={{ color: 'var(--accent-vermilion)' }}
               >
-                02 / Courses &amp; Syllabi
+                04 / Courses &amp; Syllabi
               </span>
               <span className="h-px w-16" style={{ backgroundColor: 'var(--hairline-strong)' }} />
             </div>
@@ -99,7 +100,7 @@ export function CoursesBentoSection() {
               );
             })}
           </div>
-        </div>
+        </KineticHeading>
 
         <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12">
           {/* Scholar's Desk Visual Anchor */}

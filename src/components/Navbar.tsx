@@ -11,10 +11,11 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { id: 'philosophy', label: 'Philosophy', index: '01' },
-  { id: 'courses', label: 'Courses', index: '02' },
-  { id: 'archive', label: 'Scholarship', index: '03' },
-  { id: 'register', label: 'Register', index: '04' },
+  { id: 'philosophy', label: 'Ethos', index: '01' },
+  { id: 'odyssey', label: 'Journey', index: '02' },
+  { id: 'canon', label: 'Literature', index: '03' },
+  { id: 'courses', label: 'Courses', index: '04' },
+  { id: 'register', label: 'Register', index: '05' },
 ];
 
 export function Navbar({ onOpenDossier }: NavbarProps) {
@@ -38,7 +39,7 @@ export function Navbar({ onOpenDossier }: NavbarProps) {
       }
     });
 
-    const sections = ['hero', 'philosophy', 'courses', 'archive', 'register', 'contact'];
+    const sections = ['hero', 'philosophy', 'odyssey', 'canon', 'courses', 'archive', 'register', 'contact'];
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -273,7 +274,7 @@ export function Navbar({ onOpenDossier }: NavbarProps) {
                 style={{ borderColor: 'var(--hairline)' }}
               >
                 <span className="font-editorial-mono text-xs" style={{ color: 'var(--accent-vermilion)' }}>
-                  05
+                  06
                 </span>
                 <span className="font-editorial-serif text-4xl font-medium italic text-[var(--ink-primary)]">
                   Full Academic CV

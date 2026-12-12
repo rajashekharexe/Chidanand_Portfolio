@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { Award, BookOpenText, Briefcase, ChevronDown, GraduationCap } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { KineticHeading } from './KineticHeading';
 import { soundEngine } from '../utils/soundEngine';
 
 type LedgerTab = 'georj' | 'conferences' | 'career';
@@ -89,14 +90,14 @@ export function ArchiveLedgerSection() {
       </div>
 
       <div className="atelier-container">
-        <div className="mb-12 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <KineticHeading className="mb-12 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div>
             <div className="mb-4 flex items-center gap-3">
               <span
                 className="font-editorial-mono text-xs tracking-[0.2em] uppercase"
                 style={{ color: 'var(--accent-vermilion)' }}
               >
-                03 / Scholarship &amp; Academic Record
+                05 / Complete Archive &amp; Credentials
               </span>
               <span className="h-px w-16" style={{ backgroundColor: 'var(--hairline-strong)' }} />
             </div>
@@ -104,7 +105,7 @@ export function ArchiveLedgerSection() {
             <h2 className="text-section-scale font-editorial-display font-medium text-[var(--ink-primary)]">
               Publications, Papers &amp;{' '}
               <span className="font-editorial-serif font-normal italic" style={{ color: 'var(--accent-vermilion)' }}>
-                Journey
+                Degrees
               </span>
             </h2>
           </div>
@@ -172,7 +173,7 @@ export function ArchiveLedgerSection() {
               <span>Career &amp; Degrees</span>
             </button>
           </div>
-        </div>
+        </KineticHeading>
 
         <AnimatePresence mode="wait">
           {activeTab === 'georj' && (

@@ -5,6 +5,7 @@ import { ArrowDownRight, BookOpen, ClipboardCheck, FileText, Sparkles } from 'lu
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { MagneticButton } from './MagneticButton';
 import { useSmoothScroll } from './SmoothScroll';
+import { TiltFrame } from './TiltFrame';
 
 const HeroWebGLCanvas = lazy(() =>
   import('./HeroWebGLCanvas').then((mod) => ({ default: mod.HeroWebGLCanvas }))
@@ -223,17 +224,18 @@ export function HeroSection({ ready, onOpenDossier }: HeroSectionProps) {
           </div>
         </div>
 
-        {/* Right Column: Authentic Framed Faculty Portrait */}
+        {/* Right Column: Authentic Framed Faculty Portrait with Subtle 3D Tilt */}
         <div className="hero-stagger relative lg:col-span-5">
-          <div
-            ref={portraitWrapRef}
-            className="relative mx-auto max-w-[365px] rounded-[28px] border p-3 shadow-[0_28px_70px_-30px_oklch(20%_0.02_75_/_0.18)]"
-            style={{
-              backgroundColor: 'var(--bg-pure)',
-              borderColor: 'var(--hairline)',
-            }}
-            data-cursor="CHIDANAND NAVI"
-          >
+          <TiltFrame maxTilt={5}>
+            <div
+              ref={portraitWrapRef}
+              className="relative mx-auto max-w-[365px] rounded-[28px] border p-3 shadow-[0_28px_70px_-30px_oklch(20%_0.02_75_/_0.18)]"
+              style={{
+                backgroundColor: 'var(--bg-pure)',
+                borderColor: 'var(--hairline)',
+              }}
+              data-cursor="CHIDANAND NAVI"
+            >
             <span
               aria-hidden="true"
               className="absolute -left-2.5 -top-2.5 font-editorial-mono text-xs"
@@ -303,6 +305,7 @@ export function HeroSection({ ready, onOpenDossier }: HeroSectionProps) {
               </span>
             </div>
           </div>
+          </TiltFrame>
 
           <button
             type="button"

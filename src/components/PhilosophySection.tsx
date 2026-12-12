@@ -3,6 +3,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Compass } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { KineticHeading } from './KineticHeading';
+import { TiltFrame } from './TiltFrame';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -64,62 +66,66 @@ export function PhilosophySection() {
         {/* Sticky Left Exhibition Column */}
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-20">
-            <div className="mb-2.5 flex items-center gap-3">
-              <span
-                className="font-editorial-mono text-xs tracking-[0.2em] uppercase"
-                style={{ color: 'var(--accent-vermilion)' }}
-              >
-                01 / Teaching Ethos
-              </span>
-              <span className="scroll-rule-reveal h-px flex-1" style={{ backgroundColor: 'var(--hairline-strong)' }} />
-            </div>
+            <KineticHeading>
+              <div className="mb-2.5 flex items-center gap-3">
+                <span
+                  className="font-editorial-mono text-xs tracking-[0.2em] uppercase"
+                  style={{ color: 'var(--accent-vermilion)' }}
+                >
+                  01 / Teaching Ethos
+                </span>
+                <span className="scroll-rule-reveal h-px flex-1" style={{ backgroundColor: 'var(--hairline-strong)' }} />
+              </div>
 
-            <h2 className="text-section-scale mb-3 font-editorial-display font-medium text-[var(--ink-primary)]">
-              Building From{' '}
-              <span className="font-editorial-serif font-normal italic" style={{ color: 'var(--accent-vermilion)' }}>
-                Zero Level
-              </span>
-            </h2>
+              <h2 className="text-section-scale mb-3 font-editorial-display font-medium text-[var(--ink-primary)]">
+                Building From{' '}
+                <span className="font-editorial-serif font-normal italic" style={{ color: 'var(--accent-vermilion)' }}>
+                  Zero Level
+                </span>
+              </h2>
 
-            <p className="mb-5 max-w-md text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-              A decade across rural residential classrooms, degree colleges, and autonomous BBA/BCA programs—guided by one conviction: better ideas build a brighter future.
-            </p>
+              <p className="mb-5 max-w-md text-sm leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
+                A decade across rural residential classrooms, degree colleges, and autonomous BBA/BCA programs—guided by one conviction: better ideas build a brighter future.
+              </p>
+            </KineticHeading>
 
             {/* Studio Portrait with "Better Ideas Build a Brighter Future" Framed Backdrop */}
-            <div
-              className="max-w-[340px] overflow-hidden rounded-3xl border p-2.5 shadow-[0_24px_55px_-28px_oklch(20%_0.02_75_/_0.16)]"
-              style={{
-                backgroundColor: 'var(--bg-pure)',
-                borderColor: 'var(--hairline)',
-              }}
-              data-cursor="ETHOS"
-            >
-              <div className="relative aspect-[1/1] overflow-hidden rounded-2xl bg-[var(--bg-stone)]">
-                <img
-                  src={PORTFOLIO_DATA.identity.portraitStudio}
-                  alt="Prof. Chidanand Navi standing beside bookshelves and framed Better Ideas Build a Brighter Future quote"
-                  className="h-full w-full object-cover object-[50%_12%] transition-transform duration-700 hover:scale-[1.03]"
-                />
-                <div
-                  className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border px-4 py-2.5"
-                  style={{
-                    backgroundColor: 'color-mix(in oklch, var(--bg-pure) 90%, transparent)',
-                    backdropFilter: 'blur(10px)',
-                    borderColor: 'var(--hairline)',
-                  }}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <Compass className="h-4 w-4" style={{ color: 'var(--accent-vermilion)' }} />
-                    <span className="font-editorial-display text-xs font-semibold text-[var(--ink-primary)]">
-                      {currentPillar.principle}
+            <TiltFrame maxTilt={4}>
+              <div
+                className="max-w-[340px] overflow-hidden rounded-3xl border p-2.5 shadow-[0_24px_55px_-28px_oklch(20%_0.02_75_/_0.16)]"
+                style={{
+                  backgroundColor: 'var(--bg-pure)',
+                  borderColor: 'var(--hairline)',
+                }}
+                data-cursor="ETHOS"
+              >
+                <div className="relative aspect-[1/1] overflow-hidden rounded-2xl bg-[var(--bg-stone)]">
+                  <img
+                    src={PORTFOLIO_DATA.identity.portraitStudio}
+                    alt="Prof. Chidanand Navi standing beside bookshelves and framed Better Ideas Build a Brighter Future quote"
+                    className="h-full w-full object-cover object-[50%_12%] transition-transform duration-700 hover:scale-[1.03]"
+                  />
+                  <div
+                    className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border px-4 py-2.5"
+                    style={{
+                      backgroundColor: 'color-mix(in oklch, var(--bg-pure) 90%, transparent)',
+                      backdropFilter: 'blur(10px)',
+                      borderColor: 'var(--hairline)',
+                    }}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <Compass className="h-4 w-4" style={{ color: 'var(--accent-vermilion)' }} />
+                      <span className="font-editorial-display text-xs font-semibold text-[var(--ink-primary)]">
+                        {currentPillar.principle}
+                      </span>
+                    </div>
+                    <span className="font-editorial-mono text-[11px] tabular-nums" style={{ color: 'var(--ink-muted)' }}>
+                      {currentPillar.index} / 04
                     </span>
                   </div>
-                  <span className="font-editorial-mono text-[11px] tabular-nums" style={{ color: 'var(--ink-muted)' }}>
-                    {currentPillar.index} / 04
-                  </span>
                 </div>
               </div>
-            </div>
+            </TiltFrame>
           </div>
         </div>
 

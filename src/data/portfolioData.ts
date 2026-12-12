@@ -80,6 +80,27 @@ export interface QualificationItem {
   percentage: string;
 }
 
+export interface LiteraryAuthorStudy {
+  id: string;
+  author: string;
+  work: string;
+  theme: string;
+  venue: string;
+  date: string;
+  level: 'International' | 'National' | 'State Level';
+  paperTitle: string;
+  insight: string;
+}
+
+export interface OdysseyStep {
+  era: string;
+  place: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  highlight: string;
+}
+
 export const PORTFOLIO_DATA = {
   identity: {
     monogram: 'C.',
@@ -619,4 +640,127 @@ export const PORTFOLIO_DATA = {
       value: '04 International · 02 National · 02 State Proceedings · 05 GEORJ Articles · 04 Workshops',
     },
   ],
+
+  literaryCanon: [
+    {
+      id: 'roy',
+      author: 'Arundhati Roy',
+      work: 'The Ministry of Utmost Happiness',
+      theme: 'Gender, Caste & Social Justice',
+      venue: 'Sangolli Rayanna First Grade Constituent College, Belagavi',
+      date: 'April 2025',
+      level: 'National',
+      paperTitle: "Identification of Gender, Caste & Social Injustice in Arundhati Roy's 'The Ministry of Utmost Happiness'",
+      insight:
+        'Examines how marginalized lives intersect across modern Indian fiction and why literary empathy awakens civic conscience in university classrooms.',
+    },
+    {
+      id: 'narayan',
+      author: 'R. K. Narayan',
+      work: 'Indian English Narrative Tradition',
+      theme: 'Postcolonial Voice & Craft',
+      venue: 'Shri Satya Sai Institute of Home Science, Dharwad',
+      date: 'March 2014',
+      level: 'State Level',
+      paperTitle: "R. K. Narayan's Contribution in Indian English Novel",
+      insight:
+        'Explores how unadorned everyday English prose captured timeless Indian character, irony, and dignity for global readers.',
+    },
+    {
+      id: 'mukherjee',
+      author: 'Bharati Mukherjee',
+      work: "The Tiger's Daughter",
+      theme: 'Cross-Cultural Conflict & Identity',
+      venue: "Karnataka State Women's University, Bijapur",
+      date: 'October 2013',
+      level: 'International',
+      paperTitle: "Cross Cultural Conflict in Bharati Mukherjee's Novel 'The Tiger's Daughter'",
+      insight:
+        'Investigates return, alienation, and cultural negotiation between inherited memory and Western academic assimilation.',
+    },
+    {
+      id: 'nair',
+      author: 'Anita Nair',
+      work: 'Ladies Coupe',
+      theme: "Women's Quest for Identity",
+      venue: 'Shri K. A. Lokapur Arts, Science, Commerce & BBA College, Athani',
+      date: 'September 2014',
+      level: 'National',
+      paperTitle: "A Journey of Contemporary Women in Quest for Identity in Anita Nair's 'Ladies Coupe'",
+      insight:
+        'Reads shared train narratives as intimate spaces where voices reclaim autonomy beyond convention.',
+    },
+    {
+      id: 'kapur',
+      author: 'Manju Kapur',
+      work: 'Difficult Daughters',
+      theme: 'Generational Memory & Agency',
+      venue: 'Shri Satya Sai Institute of Home Science, Dharwad',
+      date: 'March 2015',
+      level: 'State Level',
+      paperTitle: "The Trilogy in Manju Kapur's 'Difficult Daughters'",
+      insight:
+        'Studies education, partition upheaval, and intergenerational determination across domestic and public spheres.',
+    },
+    {
+      id: 'de',
+      author: 'Shobha De',
+      work: 'Socialite Evenings',
+      theme: 'Urban Feminism & Voice',
+      venue: 'Garden City College, Bangalore',
+      date: 'February 2015',
+      level: 'International',
+      paperTitle: "The Theme of 'Feminism' in Shobha De's 'Socialite Evenings'",
+      insight:
+        'Analyzes urban female self-assertion and changing social expectations in late-20th-century metropolitan India.',
+    },
+  ] satisfies LiteraryAuthorStudy[],
+
+  odysseySteps: [
+    {
+      era: '2007 — 2012',
+      place: 'Hipparagi & Jamkhandi',
+      title: 'Foundations in Arts & Humanities',
+      subtitle: 'S.S.L.C. · P.U.C. · B.A. (Karnataka University, Dharwad)',
+      description:
+        'Completed early schooling and undergraduate B.A. in Kannada medium—forging a lasting personal understanding of how students bridge regional language thinking into English mastery.',
+      highlight: 'Kannada-Medium Roots',
+    },
+    {
+      era: '2013 — 2016',
+      place: 'Belagavi & Early Conferences',
+      title: 'M.A. English, B.Ed. & Scholarly Voice',
+      subtitle: 'Rani Channamma University & K.S.R. College of Education',
+      description:
+        'Earned M.A. in English and B.Ed. (73.59%) while presenting early national and international research papers on multimedia pedagogy, translation, and Indian English novels.',
+      highlight: '8 Papers Presented',
+    },
+    {
+      era: '5 Years',
+      place: 'Chandaragi, Ramdurg (Belgaum)',
+      title: 'Residential School & PU Science Teaching',
+      subtitle: 'Composite Residential English Medium High School & P.U. College',
+      description:
+        'Spent five formative years teaching English inside a residential campus—mentoring students from zero level in grammar, spoken confidence, and examination writing.',
+      highlight: '5 Yrs Residential Service',
+    },
+    {
+      era: '3 Years + 2021',
+      place: 'Umadi (Sangli, MH) & Belagavi',
+      title: 'Junior College, Teacher Training & M.Ed.',
+      subtitle: 'ACS College & M.V. High School + M.Ed. (72.90%)',
+      description:
+        'Taught across high school and degree classes in Umadi, organized teacher-training workshops for surrounding schools, and earned an M.Ed. First-Class distinction at Rani Channamma University.',
+      highlight: 'M.Ed. 72.90% · Outreach',
+    },
+    {
+      era: '2024 — Present',
+      place: 'Vijayapura, Karnataka',
+      title: 'Assistant Professor of English',
+      subtitle: "BLDEA's A. S. Patil College of Commerce (Autonomous)",
+      description:
+        'Teaching English-I and English-III across BBA and BCA degree cohorts, authoring continuous digital evaluation systems, and presenting ongoing national scholarship.',
+      highlight: 'Autonomous Degree Faculty',
+    },
+  ] satisfies OdysseyStep[],
 } as const;

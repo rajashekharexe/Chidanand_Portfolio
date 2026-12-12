@@ -3,6 +3,7 @@ import { ArrowUp, Check, Copy, FileText, Globe2, Mail, MapPin, Phone, Send } fro
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { MagneticButton } from './MagneticButton';
 import { useSmoothScroll } from './SmoothScroll';
+import { KineticHeading } from './KineticHeading';
 import { soundEngine } from '../utils/soundEngine';
 
 interface ContactAtelierSectionProps {
@@ -72,22 +73,24 @@ export function ContactAtelierSection({ onOpenDossier }: ContactAtelierSectionPr
         <div className="grid grid-cols-1 gap-14 pb-20 lg:grid-cols-12 lg:gap-16">
           {/* Left Correspondence & Coordinates */}
           <div className="lg:col-span-5">
-            <div className="mb-4 flex items-center gap-3">
-              <span
-                className="font-editorial-mono text-xs tracking-[0.2em] uppercase"
-                style={{ color: 'var(--accent-vermilion)' }}
-              >
-                05 / Correspondence &amp; Campus
-              </span>
-              <span className="h-px w-14" style={{ backgroundColor: 'var(--hairline-strong)' }} />
-            </div>
+            <KineticHeading>
+              <div className="mb-4 flex items-center gap-3">
+                <span
+                  className="font-editorial-mono text-xs tracking-[0.2em] uppercase"
+                  style={{ color: 'var(--accent-vermilion)' }}
+                >
+                  07 / Correspondence &amp; Campus
+                </span>
+                <span className="h-px w-14" style={{ backgroundColor: 'var(--hairline-strong)' }} />
+              </div>
 
-            <h2 className="text-section-scale mb-6 font-editorial-display font-medium text-[var(--ink-primary)]">
-              Connect With{' '}
-              <span className="font-editorial-serif font-normal italic" style={{ color: 'var(--accent-vermilion)' }}>
-                Faculty.
-              </span>
-            </h2>
+              <h2 className="text-section-scale mb-6 font-editorial-display font-medium text-[var(--ink-primary)]">
+                Connect With{' '}
+                <span className="font-editorial-serif font-normal italic" style={{ color: 'var(--accent-vermilion)' }}>
+                  Faculty.
+                </span>
+              </h2>
+            </KineticHeading>
 
             <p className="mb-8 text-base leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
               For BBA/BCA mentorship, literary seminar invitations, teacher-training workshops, or academic collaborations, reach Prof. Chidanand Navi directly below.
