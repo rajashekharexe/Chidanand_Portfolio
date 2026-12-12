@@ -1,0 +1,312 @@
+@import "tailwindcss";
+
+@view-transition {
+  navigation: auto;
+}
+
+@property --shimmer-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 120deg;
+}
+
+:root {
+  /* ========================================================================
+     LUMINOUS WHITE / ALABASTER EDITORIAL MONOGRAPH — OKLCH DESIGN TOKENS
+     ======================================================================== */
+  --bg-canvas: oklch(98.4% 0.005 84);
+  --bg-pure: oklch(99.7% 0.002 90);
+  --bg-stone: oklch(95.4% 0.010 80);
+  --bg-ink-card: oklch(16% 0.014 258);
+
+  --ink-primary: oklch(15.5% 0.015 260);
+  --ink-secondary: oklch(39% 0.014 260);
+  --ink-muted: oklch(52% 0.011 260);
+
+  /* Sculptural Terracotta-Vermilion & Burnished Brass */
+  --accent-vermilion: oklch(51% 0.195 28);
+  --accent-vermilion-soft: color-mix(in oklch, var(--accent-vermilion) 11%, transparent);
+  --accent-bronze: oklch(64% 0.11 72);
+  --accent-bronze-soft: color-mix(in oklch, var(--accent-bronze) 14%, transparent);
+
+  /* Architectural Hairlines & Glass */
+  --hairline: oklch(88% 0.010 82);
+  --hairline-strong: oklch(78% 0.012 82);
+  --glass-ivory: color-mix(in oklch, var(--bg-pure) 86%, transparent);
+  --glass-border: color-mix(in oklch, var(--ink-primary) 10%, transparent);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Fluid Typographic Scale */
+  --text-xs: clamp(0.72rem, 0.68rem + 0.18vw, 0.82rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.2vw, 0.96rem);
+  --text-base: clamp(1rem, 0.95rem + 0.28vw, 1.125rem);
+  --text-lg: clamp(1.15rem, 1.05rem + 0.5vw, 1.45rem);
+  --text-xl: clamp(1.45rem, 1.25rem + 1vw, 2.05rem);
+  --text-2xl: clamp(1.9rem, 1.5rem + 1.8vw, 2.85rem);
+  --text-4xl: clamp(2.35rem, 1.85rem + 2.8vw, 4.15rem);
+  --text-hero: clamp(2.6rem, 1.75rem + 4vw, 5.45rem);
+
+  /* Motion Curves */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-editorial: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Gutters */
+  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --container-max: 1400px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+    overscroll-behavior-y: none;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .lenis.lenis-scrolling iframe {
+    pointer-events: none;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    overflow-x: clip;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background-color: var(--accent-vermilion);
+    color: var(--bg-pure);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-vermilion);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Custom pointer cursor active on fine-pointer devices only */
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active [role='button'] {
+    cursor: none !important;
+  }
+}
+
+/* ========================================================================
+   GPU-LIGHTWEIGHT ARCHIVAL VELLUM SURFACE (Zero per-frame SVG blend overhead)
+   ======================================================================== */
+.vellum-grid-tint {
+  position: fixed;
+  inset: 0;
+  z-index: 44;
+  pointer-events: none;
+  opacity: 0.24;
+  background-image: radial-gradient(oklch(22% 0.02 70 / 0.14) 0.55px, transparent 0.55px);
+  background-size: 22px 22px;
+  transform: translateZ(0);
+}
+
+.sunlit-aura {
+  background: conic-gradient(
+    from var(--shimmer-angle) at 50% 45%,
+    oklch(97.5% 0.012 80 / 0.65),
+    oklch(94.5% 0.032 35 / 0.28),
+    oklch(96.5% 0.022 75 / 0.42),
+    oklch(97.5% 0.012 80 / 0.65)
+  );
+  animation: rotate-sunlight 22s linear infinite;
+}
+
+@keyframes rotate-sunlight {
+  to {
+    --shimmer-angle: 480deg;
+  }
+}
+
+/* ========================================================================
+   EDITORIAL TYPOGRAPHY UTILITIES
+   ======================================================================== */
+.font-editorial-serif {
+  font-family: var(--font-serif);
+}
+
+.font-editorial-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial-mono {
+  font-family: var(--font-mono);
+}
+
+.text-hero-scale {
+  font-size: var(--text-hero);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+}
+
+.text-section-scale {
+  font-size: var(--text-4xl);
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+}
+
+.atelier-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Hairline Rule Reveal (CSS Scroll-Driven Animation Progressive Enhancement) */
+@supports (animation-timeline: view()) {
+  .scroll-rule-reveal {
+    transform-origin: left center;
+    animation: expand-rule linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 35%;
+  }
+
+  @keyframes expand-rule {
+    from {
+      transform: scaleX(0.08);
+      opacity: 0.2;
+    }
+    to {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+  }
+}
+
+/* Smooth GPU-composited Marquee Ribbon */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Rotating Circular Stamp */
+@keyframes slow-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  will-change: transform;
+  animation: slow-spin 22s linear infinite;
+}
+
+/* Section base without layout/paint containment traps */
+.offscreen-section {
+  position: relative;
+}
+
+/* Animated Underline Link (layered so responsive display utilities like hidden md:inline-flex work cleanly) */
+@layer components {
+  .editorial-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .editorial-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.4s var(--ease-expo);
+  }
+
+  .editorial-link:hover::after,
+  .editorial-link:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+.split-line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+/* Print Styles for Academic Dossier & Evaluation Register */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* ========================================================================
+   MANDATORY REDUCED MOTION SUPPORT
+   ======================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee-track,
+  .animate-slow-spin,
+  .sunlit-aura {
+    animation: none !important;
+  }
+}

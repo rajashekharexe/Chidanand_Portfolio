@@ -1,0 +1,35 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Cloudflare Wrangler
+.wrangler
+.dev.vars*
+
+# Local raw source files (processed assets live in public/images/)
+Updated Chidanand Navi Resume.pdf
+chidanand-navi (6).html
+Full image.jpeg
+Full image 2.jpeg
+Full image 3.jpeg

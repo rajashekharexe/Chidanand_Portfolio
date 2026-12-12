@@ -1,0 +1,25 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react-swc';
+import tailwindcss from '@tailwindcss/vite';
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/three')) return 'three';
+          if (
+            id.includes('node_modules/gsap') ||
+            id.includes('node_modules/lenis') ||
+            id.includes('node_modules/framer-motion') ||
+            id.includes('node_modules/split-type')
+          ) {
+            return 'motion';
+          }
+          return undefined;
+        },
+      },
+    },
+  },
+});
