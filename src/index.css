@@ -4,12 +4,6 @@
   navigation: auto;
 }
 
-@property --shimmer-angle {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 120deg;
-}
-
 :root {
   /* ========================================================================
      LUMINOUS WHITE / ALABASTER EDITORIAL MONOGRAPH — OKLCH DESIGN TOKENS
@@ -32,7 +26,7 @@
   /* Architectural Hairlines & Glass */
   --hairline: oklch(88% 0.010 82);
   --hairline-strong: oklch(78% 0.012 82);
-  --glass-ivory: color-mix(in oklch, var(--bg-pure) 86%, transparent);
+  --glass-ivory: color-mix(in oklch, var(--bg-pure) 92%, transparent);
   --glass-border: color-mix(in oklch, var(--ink-primary) 10%, transparent);
 
   /* Typography */
@@ -95,6 +89,8 @@
 
   body {
     background-color: var(--bg-canvas);
+    background-image: radial-gradient(oklch(22% 0.02 70 / 0.036) 0.7px, transparent 0.7px);
+    background-size: 24px 24px;
     color: var(--ink-primary);
     overflow-x: clip;
     line-height: 1.6;
@@ -112,7 +108,6 @@
   }
 }
 
-/* Custom pointer cursor active on fine-pointer devices only */
 @media (pointer: fine) {
   body.custom-cursor-active,
   body.custom-cursor-active a,
@@ -122,35 +117,11 @@
   }
 }
 
-/* ========================================================================
-   GPU-LIGHTWEIGHT ARCHIVAL VELLUM SURFACE (Zero per-frame SVG blend overhead)
-   ======================================================================== */
-.vellum-grid-tint {
-  position: fixed;
-  inset: 0;
-  z-index: 44;
-  pointer-events: none;
-  opacity: 0.24;
-  background-image: radial-gradient(oklch(22% 0.02 70 / 0.14) 0.55px, transparent 0.55px);
-  background-size: 22px 22px;
-  transform: translateZ(0);
-}
-
+/* Static radial sunlit ambiance (zero per-frame gradient repaints) */
 .sunlit-aura {
-  background: conic-gradient(
-    from var(--shimmer-angle) at 50% 45%,
-    oklch(97.5% 0.012 80 / 0.65),
-    oklch(94.5% 0.032 35 / 0.28),
-    oklch(96.5% 0.022 75 / 0.42),
-    oklch(97.5% 0.012 80 / 0.65)
-  );
-  animation: rotate-sunlight 22s linear infinite;
-}
-
-@keyframes rotate-sunlight {
-  to {
-    --shimmer-angle: 480deg;
-  }
+  background:
+    radial-gradient(ellipse 68% 54% at 72% 38%, oklch(94.5% 0.028 40 / 0.28), transparent 72%),
+    radial-gradient(ellipse 60% 50% at 22% 68%, oklch(96.5% 0.018 78 / 0.36), transparent 70%);
 }
 
 /* ========================================================================
@@ -187,27 +158,6 @@
   padding-inline: var(--gutter);
 }
 
-/* Hairline Rule Reveal (CSS Scroll-Driven Animation Progressive Enhancement) */
-@supports (animation-timeline: view()) {
-  .scroll-rule-reveal {
-    transform-origin: left center;
-    animation: expand-rule linear both;
-    animation-timeline: view();
-    animation-range: entry 5% cover 35%;
-  }
-
-  @keyframes expand-rule {
-    from {
-      transform: scaleX(0.08);
-      opacity: 0.2;
-    }
-    to {
-      transform: scaleX(1);
-      opacity: 1;
-    }
-  }
-}
-
 /* Smooth GPU-composited Marquee Ribbon */
 @keyframes marquee-scroll {
   from {
@@ -226,7 +176,7 @@
 }
 
 .marquee-wrapper:hover .marquee-track {
-  animation-play-state: paused;
+  animation-play-state: paused !important;
 }
 
 /* Rotating Circular Stamp */
@@ -241,12 +191,11 @@
   animation: slow-spin 22s linear infinite;
 }
 
-/* Section base without layout/paint containment traps */
 .offscreen-section {
   position: relative;
 }
 
-/* Animated Underline Link (layered so responsive display utilities like hidden md:inline-flex work cleanly) */
+/* Animated Underline Link */
 @layer components {
   .editorial-link {
     position: relative;
@@ -280,7 +229,6 @@
   display: block;
 }
 
-/* Print Styles for Academic Dossier & Evaluation Register */
 @media print {
   body {
     background: #ffffff !important;
@@ -291,9 +239,6 @@
   }
 }
 
-/* ========================================================================
-   MANDATORY REDUCED MOTION SUPPORT
-   ======================================================================== */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -305,8 +250,7 @@
   }
 
   .marquee-track,
-  .animate-slow-spin,
-  .sunlit-aura {
+  .animate-slow-spin {
     animation: none !important;
   }
 }

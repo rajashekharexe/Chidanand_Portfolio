@@ -27,22 +27,11 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <SmoothScroll>
-        {/* Lightweight GPU Vellum Surface Overlay */}
-        <div aria-hidden="true" className="vellum-grid-tint" />
-
-        {/* Editorial Preloader Curtain */}
         <Preloader onComplete={handlePreloaderComplete} />
-
-        {/* Zero-Re-Render Custom Cursor */}
         <CustomCursor />
-
-        {/* Persistent Balanced Rounded Capsule Header */}
         <Navbar onOpenDossier={() => setDossierOpen(true)} />
-
-        {/* Right-Margin Quick Chapter Index Rail (2XL Desktop) */}
         <ChapterRail />
 
-        {/* Main Narrative Experience */}
         <main id="main-content">
           <HeroSection ready={heroReady} onOpenDossier={() => setDossierOpen(true)} />
           <MetricsMarquee />
@@ -54,10 +43,7 @@ export default function App() {
           <EvaluationRegisterSection />
         </main>
 
-        {/* Correspondence, Campus & Signature Footer */}
         <ContactAtelierSection onOpenDossier={() => setDossierOpen(true)} />
-
-        {/* Printable Full Academic Resume Modal */}
         <AcademicDossierModal open={dossierOpen} onClose={() => setDossierOpen(false)} />
       </SmoothScroll>
     </MotionConfig>

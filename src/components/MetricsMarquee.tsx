@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
@@ -7,6 +7,19 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function MetricsMarquee() {
   const metricsRef = useRef<HTMLDivElement>(null);
+  const marqueeWrapRef = useRef<HTMLDivElement>(null);
+  const [marqueeVisible, setMarqueeVisible] = useState(true);
+
+  useEffect(() => {
+    const wrap = marqueeWrapRef.current;
+    if (!wrap) return;
+    const obs = new IntersectionObserver(
+      (entries) => setMarqueeVisible(entries[0]?.isIntersecting ?? true),
+      { threshold: 0.01 }
+    );
+    obs.observe(wrap);
+    return () => obs.disconnect();
+  }, []);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,7 +32,7 @@ export function MetricsMarquee() {
         const obj = { val: 0 };
         gsap.to(obj, {
           val: target,
-          duration: 1.6,
+          duration: 1.5,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: metricsRef.current,
@@ -35,8 +48,8 @@ export function MetricsMarquee() {
       gsap.from('.metric-cell', {
         y: 22,
         opacity: 0,
-        duration: 0.8,
-        stagger: 0.08,
+        duration: 0.75,
+        stagger: 0.07,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
@@ -58,13 +71,17 @@ export function MetricsMarquee() {
   return (
     <section aria-label="Academic Milestones & Disciplines" style={{ backgroundColor: 'var(--bg-pure)' }}>
       <div
+        ref={marqueeWrapRef}
         className="marquee-wrapper overflow-hidden border-y py-5"
         style={{
           borderColor: 'var(--hairline)',
           backgroundColor: 'var(--bg-stone)',
         }}
       >
-        <div className="marquee-track items-center gap-10">
+        <div
+          className="marquee-track items-center gap-10"
+          style={{ animationPlayState: marqueeVisible ? 'running' : 'paused' }}
+        >
           {marqueeItems.map((word, index) => (
             <div key={`${word}-${index}`} className="flex items-center gap-10">
               <span className="font-editorial-serif text-2xl italic tracking-tight text-[var(--ink-primary)] md:text-3xl">

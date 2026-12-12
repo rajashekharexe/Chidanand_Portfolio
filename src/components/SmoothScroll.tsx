@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useRef, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -16,12 +16,14 @@ export interface ScrollFramePayload {
 type ScrollListener = (payload: ScrollFramePayload) => void;
 
 interface ScrollContextValue {
+  activeSection: string;
   scrollTo: (target: string | number | HTMLElement, offset?: number) => void;
   setLocked: (locked: boolean) => void;
   subscribeScroll: (listener: ScrollListener) => () => void;
 }
 
 const ScrollContext = createContext<ScrollContextValue>({
+  activeSection: 'hero',
   scrollTo: () => {},
   setLocked: () => {},
   subscribeScroll: () => () => {},
@@ -31,11 +33,31 @@ export function useSmoothScroll() {
   return useContext(ScrollContext);
 }
 
+const SECTION_IDS = ['hero', 'philosophy', 'odyssey', 'canon', 'courses', 'archive', 'register', 'contact'];
+
 export function SmoothScroll({ children }: { children: ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
   const listenersRef = useRef<Set<ScrollListener>>(new Set());
+  const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
+    // Shared IntersectionObserver across Navbar & ChapterRail
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: '-36% 0px -46% 0px' }
+    );
+
+    SECTION_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) sectionObserver.observe(el);
+    });
+
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReducedMotion) {
@@ -46,14 +68,18 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
         listenersRef.current.forEach((fn) => fn(payload));
       };
       window.addEventListener('scroll', onNativeScroll, { passive: true });
-      return () => window.removeEventListener('scroll', onNativeScroll);
+      return () => {
+        sectionObserver.disconnect();
+        window.removeEventListener('scroll', onNativeScroll);
+      };
     }
 
+    // Precision-tuned Lenis: instant trackpad response + liquid mouse-wheel glide
     const lenis = new Lenis({
-      lerp: 0.075,
+      lerp: 0.115,
       smoothWheel: true,
-      wheelMultiplier: 0.92,
-      touchMultiplier: 1.35,
+      wheelMultiplier: 1.0,
+      touchMultiplier: 1.15,
       autoResize: true,
     });
 
@@ -77,7 +103,6 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     gsap.ticker.add(rafCallback);
     gsap.ticker.lagSmoothing(0);
 
-    // Refresh ScrollTrigger once custom fonts & images finish settling
     let cancelled = false;
     void document.fonts.ready.then(() => {
       if (!cancelled) ScrollTrigger.refresh();
@@ -90,6 +115,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
 
     return () => {
       cancelled = true;
+      sectionObserver.disconnect();
       window.removeEventListener('load', onWindowLoad);
       gsap.ticker.remove(rafCallback);
       lenis.destroy();
@@ -97,11 +123,11 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const scrollTo = useCallback((target: string | number | HTMLElement, offset = -68) => {
+  const scrollTo = useCallback((target: string | number | HTMLElement, offset = -64) => {
     if (lenisRef.current) {
       lenisRef.current.scrollTo(target, {
         offset,
-        duration: 1.25,
+        duration: 1.1,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       });
       return;
@@ -139,7 +165,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <ScrollContext.Provider value={{ scrollTo, setLocked, subscribeScroll }}>
+    <ScrollContext.Provider value={{ activeSection, scrollTo, setLocked, subscribeScroll }}>
       {children}
     </ScrollContext.Provider>
   );

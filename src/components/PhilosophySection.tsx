@@ -74,7 +74,7 @@ export function PhilosophySection() {
                 >
                   01 / Teaching Ethos
                 </span>
-                <span className="scroll-rule-reveal h-px flex-1" style={{ backgroundColor: 'var(--hairline-strong)' }} />
+                <span className="h-px flex-1" style={{ backgroundColor: 'var(--hairline-strong)' }} />
               </div>
 
               <h2 className="text-section-scale mb-3 font-editorial-display font-medium text-[var(--ink-primary)]">
@@ -103,13 +103,14 @@ export function PhilosophySection() {
                   <img
                     src={PORTFOLIO_DATA.identity.portraitStudio}
                     alt="Prof. Chidanand Navi standing beside bookshelves and framed Better Ideas Build a Brighter Future quote"
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover object-[50%_12%] transition-transform duration-700 hover:scale-[1.03]"
                   />
                   <div
                     className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border px-4 py-2.5"
                     style={{
-                      backgroundColor: 'color-mix(in oklch, var(--bg-pure) 90%, transparent)',
-                      backdropFilter: 'blur(10px)',
+                      backgroundColor: 'oklch(99.6% 0.002 90 / 0.94)',
                       borderColor: 'var(--hairline)',
                     }}
                   >

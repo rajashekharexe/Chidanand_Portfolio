@@ -118,6 +118,8 @@ export function CoursesBentoSection() {
               <img
                 src={PORTFOLIO_DATA.identity.deskImage}
                 alt="Study desk with notebooks, books, and brass writing tools"
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
               />
               <div

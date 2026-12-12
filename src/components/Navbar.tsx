@@ -19,11 +19,10 @@ const NAV_LINKS = [
 ];
 
 export function Navbar({ onOpenDossier }: NavbarProps) {
-  const { scrollTo, setLocked, subscribeScroll } = useSmoothScroll();
+  const { activeSection, scrollTo, setLocked, subscribeScroll } = useSmoothScroll();
   const progressBarRef = useRef<HTMLDivElement>(null);
   const scrolledRef = useRef(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('HERO');
   const [soundOn, setSoundOn] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -39,26 +38,8 @@ export function Navbar({ onOpenDossier }: NavbarProps) {
       }
     });
 
-    const sections = ['hero', 'philosophy', 'odyssey', 'canon', 'courses', 'archive', 'register', 'contact'];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id.toUpperCase());
-          }
-        }
-      },
-      { rootMargin: '-35% 0px -45% 0px' }
-    );
-
-    sections.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
     return () => {
       unsubscribe();
-      observer.disconnect();
     };
   }, [subscribeScroll]);
 
@@ -111,9 +92,11 @@ export function Navbar({ onOpenDossier }: NavbarProps) {
             style={{
               backgroundColor: scrolled
                 ? 'var(--glass-ivory)'
-                : 'color-mix(in oklch, var(--bg-pure) 80%, transparent)',
-              backdropFilter: 'blur(16px)',
-              WebkitBackdropFilter: 'blur(16px)',
+                : 'color-mix(in oklch, var(--bg-pure) 90%, transparent)',
+              backdropFilter: 'blur(8px)',
+              WebkitBackdropFilter: 'blur(8px)',
+              contain: 'layout style',
+              transform: 'translateZ(0)',
               borderColor: scrolled ? 'var(--hairline-strong)' : 'var(--hairline)',
               boxShadow: scrolled
                 ? '0 10px 32px -16px oklch(15% 0.02 260 / 0.15)'
@@ -146,14 +129,14 @@ export function Navbar({ onOpenDossier }: NavbarProps) {
                 className="hidden font-editorial-mono text-[10px] tracking-[0.18em] uppercase md:inline-block"
                 style={{ color: 'var(--ink-muted)' }}
               >
-                § {activeSection}
+                § {activeSection.toUpperCase()}
               </span>
             </div>
 
             {/* Center: Clean Editorial Links */}
             <ul className="hidden items-center gap-7 lg:flex">
               {NAV_LINKS.map((item) => {
-                const isActive = activeSection === item.id.toUpperCase();
+                const isActive = activeSection === item.id;
                 return (
                   <li key={item.id}>
                     <button

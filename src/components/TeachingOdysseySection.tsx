@@ -29,7 +29,7 @@ export function TeachingOdysseySection() {
               trigger: '.odyssey-list',
               start: 'top 75%',
               end: 'bottom 70%',
-              scrub: 1,
+              scrub: true,
             },
           }
         );
@@ -185,6 +185,8 @@ export function TeachingOdysseySection() {
                     <img
                       src={PORTFOLIO_DATA.identity.portraitCampus}
                       alt="Prof. Chidanand Navi outdoors on campus"
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover object-[50%_10%]"
                     />
                     <div

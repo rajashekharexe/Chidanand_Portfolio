@@ -78,13 +78,13 @@ export function HeroSection({ ready, onOpenDossier }: HeroSectionProps) {
         });
 
         gsap.to(portraitImgRef.current, {
-          yPercent: 6,
+          yPercent: 5,
           ease: 'none',
           scrollTrigger: {
             trigger: sectionRef.current,
             start: 'top top',
             end: 'bottom top',
-            scrub: 1.1,
+            scrub: true,
           },
         });
       }
@@ -256,6 +256,8 @@ export function HeroSection({ ready, onOpenDossier }: HeroSectionProps) {
                 ref={portraitImgRef}
                 src={PORTFOLIO_DATA.identity.portraitHero}
                 alt="Prof. Chidanand Navi wearing faculty badge at BLDEA's A. S. Patil College of Commerce"
+                fetchPriority="high"
+                decoding="async"
                 className="h-full w-full object-cover object-[50%_10%]"
               />
 
@@ -271,8 +273,7 @@ export function HeroSection({ ready, onOpenDossier }: HeroSectionProps) {
               <div
                 className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between rounded-2xl border px-3.5 py-2.5"
                 style={{
-                  backgroundColor: 'color-mix(in oklch, var(--bg-pure) 88%, transparent)',
-                  backdropFilter: 'blur(10px)',
+                  backgroundColor: 'oklch(99.6% 0.002 90 / 0.94)',
                   borderColor: 'color-mix(in oklch, var(--bg-pure) 55%, transparent)',
                 }}
               >

@@ -1,43 +1,18 @@
-import { useEffect, useState } from 'react';
 import { useSmoothScroll } from './SmoothScroll';
 
 const CHAPTERS = [
-  { id: 'hero', code: '00', label: 'Intro' },
-  { id: 'philosophy', code: '01', label: 'Ethos' },
-  { id: 'odyssey', code: '02', label: 'Journey' },
-  { id: 'canon', code: '03', label: 'Literature' },
-  { id: 'courses', code: '04', label: 'Courses' },
-  { id: 'archive', code: '05', label: 'Archive' },
-  { id: 'register', code: '06', label: 'Register' },
-  { id: 'contact', code: '07', label: 'Connect' },
+  { id: 'hero', label: 'Intro' },
+  { id: 'philosophy', label: 'Ethos' },
+  { id: 'odyssey', label: 'Journey' },
+  { id: 'canon', label: 'Literature' },
+  { id: 'courses', label: 'Courses' },
+  { id: 'archive', label: 'Archive' },
+  { id: 'register', label: 'Register' },
+  { id: 'contact', label: 'Connect' },
 ];
 
-/**
- * Minimal architectural right-edge chapter index rail (visible on wide 2xl/xl screens).
- */
 export function ChapterRail() {
-  const { scrollTo } = useSmoothScroll();
-  const [active, setActive] = useState('hero');
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id);
-          }
-        }
-      },
-      { rootMargin: '-38% 0px -45% 0px' }
-    );
-
-    CHAPTERS.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, []);
+  const { activeSection, scrollTo } = useSmoothScroll();
 
   return (
     <aside
@@ -45,7 +20,7 @@ export function ChapterRail() {
       className="no-print fixed right-4 top-1/2 z-[50] hidden -translate-y-1/2 flex-col items-end gap-2.5 2xl:flex"
     >
       {CHAPTERS.map((ch) => {
-        const isActive = active === ch.id;
+        const isActive = activeSection === ch.id;
         return (
           <button
             key={ch.id}

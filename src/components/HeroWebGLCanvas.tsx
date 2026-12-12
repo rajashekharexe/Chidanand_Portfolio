@@ -33,11 +33,11 @@ export function HeroWebGLCanvas() {
         antialias: true,
         powerPreference: 'high-performance',
       });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
       renderer.setSize(container.clientWidth, container.clientHeight);
       container.appendChild(renderer.domElement);
 
-      const waveGeo = new THREE.PlaneGeometry(14, 9, 60, 40);
+      const waveGeo = new THREE.PlaneGeometry(14, 9, 44, 28);
       const uniforms = {
         uTime: { value: 0 },
         uMouse: { value: new THREE.Vector2(0, 0) },
