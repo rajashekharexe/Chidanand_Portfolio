@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { BookOpen, Feather, Sparkles } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { BookOpen, Check, Copy, Feather, Sparkles } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { KineticHeading } from './KineticHeading';
 import { TiltFrame } from './TiltFrame';
@@ -8,9 +8,22 @@ import { soundEngine } from '../utils/soundEngine';
 
 export function LiteraryCanonSection() {
   const [selectedIdx, setSelectedIdx] = useState(0);
+  const [copiedCitation, setCopiedCitation] = useState(false);
   const authors = PORTFOLIO_DATA.literaryCanon;
   const activeAuthor = authors[selectedIdx] ?? authors[0];
   const poems = PORTFOLIO_DATA.georjPublications.filter((p) => p.kind === 'Poem');
+
+  const handleCopyCitation = async () => {
+    const citation = `Navi, Chidanand. "${activeAuthor.paperTitle}." ${activeAuthor.venue}, ${activeAuthor.date} (${activeAuthor.level}).`;
+    try {
+      await navigator.clipboard.writeText(citation);
+      soundEngine.playChord([587.33, 739.99], 0.14);
+      setCopiedCitation(true);
+      window.setTimeout(() => setCopiedCitation(false), 2200);
+    } catch {
+      setCopiedCitation(false);
+    }
+  };
 
   return (
     <section
@@ -62,11 +75,12 @@ export function LiteraryCanonSection() {
                     onClick={() => {
                       soundEngine.playTick();
                       setSelectedIdx(idx);
+                      setCopiedCitation(false);
                     }}
-                    className={`rounded-2xl border p-4 text-left transition-[border-color,box-shadow] duration-200 ${
+                    className={`group rounded-2xl border p-4 text-left transition-[border-color,box-shadow,transform] duration-200 active:scale-[0.98] ${
                       isSelected
                         ? 'border-[var(--ink-primary)] bg-[var(--ink-primary)] text-[var(--bg-pure)] shadow-md'
-                        : 'border-[var(--hairline)] bg-[var(--bg-pure)] text-[var(--ink-primary)] hover:border-[var(--hairline-strong)]'
+                        : 'border-[var(--hairline)] bg-[var(--bg-pure)] text-[var(--ink-primary)] hover:-translate-y-0.5 hover:border-[var(--hairline-strong)]'
                     }`}
                   >
                     <span
@@ -93,94 +107,117 @@ export function LiteraryCanonSection() {
             <TiltFrame maxTilt={4}>
               <div
                 aria-live="polite"
-                className="relative overflow-hidden rounded-[28px] border p-8 md:p-10"
+                className="relative overflow-clip rounded-[28px] border p-8 md:p-10"
                 style={{
                   backgroundColor: 'var(--bg-pure)',
                   borderColor: 'var(--hairline-strong)',
                   boxShadow: '0 24px 65px -32px oklch(15% 0.02 260 / 0.14)',
                 }}
               >
-                {/* Decorative Subtle Geometric Literary Constellation SVG */}
+                {/* Animated Rotating Geometric Literary Constellation */}
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 200 200"
-                  className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 opacity-15"
+                  className="pointer-events-none absolute -right-10 -top-10 h-52 w-52 opacity-20 transition-transform duration-700 ease-out"
+                  style={{ transform: `rotate(${selectedIdx * 36}deg)` }}
                 >
-                  <circle cx="100" cy="100" r="76" fill="none" stroke="var(--accent-bronze)" strokeWidth="0.8" />
-                  <circle cx="100" cy="100" r="46" fill="none" stroke="var(--accent-vermilion)" strokeWidth="0.8" strokeDasharray="3 4" />
+                  <circle cx="100" cy="100" r="76" fill="none" stroke="var(--accent-bronze)" strokeWidth="0.9" />
+                  <circle cx="100" cy="100" r="46" fill="none" stroke="var(--accent-vermilion)" strokeWidth="0.9" strokeDasharray="3 4" />
+                  <circle cx="176" cy="100" r="3" fill="var(--accent-vermilion)" />
+                  <circle cx="100" cy="24" r="2.5" fill="var(--accent-bronze)" />
                   <line x1="20" y1="100" x2="180" y2="100" stroke="var(--hairline-strong)" strokeWidth="0.6" />
                   <line x1="100" y1="20" x2="100" y2="180" stroke="var(--hairline-strong)" strokeWidth="0.6" />
                 </svg>
 
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={activeAuthor.id}
-                    initial={{ opacity: 0.2, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0.2, y: -6 }}
-                    transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                    className="relative z-10"
-                  >
-                    <div className="mb-5 flex flex-wrap items-center gap-2.5">
-                      <span
-                        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-editorial-mono text-[10.5px] uppercase tracking-wider"
-                        style={{
-                          backgroundColor: 'var(--accent-vermilion-soft)',
-                          color: 'var(--accent-vermilion)',
-                        }}
-                      >
-                        <BookOpen className="h-3 w-3" />
-                        {activeAuthor.theme}
-                      </span>
-                      <span className="font-editorial-mono text-[11px] text-[var(--ink-muted)]">
-                        {activeAuthor.date}
-                      </span>
-                    </div>
-
-                    <h3 className="font-editorial-serif text-2xl font-semibold italic leading-snug text-[var(--ink-primary)] md:text-3xl">
-                      “{activeAuthor.paperTitle}”
-                    </h3>
-
-                    <p className="mt-4 text-sm leading-relaxed md:text-base" style={{ color: 'var(--ink-secondary)' }}>
-                      {activeAuthor.insight}
-                    </p>
-
-                    <div
-                      className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t pt-4"
-                      style={{ borderColor: 'var(--hairline)' }}
+                <motion.div
+                  key={activeAuthor.id}
+                  initial={{ opacity: 0.25, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                  className="relative z-10"
+                >
+                  <div className="mb-5 flex flex-wrap items-center gap-2.5">
+                    <span
+                      className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-editorial-mono text-[10.5px] uppercase tracking-wider"
+                      style={{
+                        backgroundColor: 'var(--accent-vermilion-soft)',
+                        color: 'var(--accent-vermilion)',
+                      }}
                     >
-                      <span className="font-editorial-mono text-[11px] text-[var(--ink-muted)]">
-                        Presented at: <strong className="font-medium text-[var(--ink-primary)]">{activeAuthor.venue}</strong>
-                      </span>
-                      <span className="font-editorial-mono text-[10.5px] uppercase tracking-widest" style={{ color: 'var(--accent-bronze)' }}>
-                        {activeAuthor.level} Symposium
-                      </span>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
+                      <BookOpen className="h-3 w-3" />
+                      {activeAuthor.theme}
+                    </span>
+                    <span className="font-editorial-mono text-[11px] text-[var(--ink-muted)]">
+                      {activeAuthor.date}
+                    </span>
+                  </div>
+
+                  <h3 className="font-editorial-serif text-2xl font-semibold italic leading-snug text-[var(--ink-primary)] md:text-3xl">
+                    “{activeAuthor.paperTitle}”
+                  </h3>
+
+                  <p className="mt-4 text-sm leading-relaxed md:text-base" style={{ color: 'var(--ink-secondary)' }}>
+                    {activeAuthor.insight}
+                  </p>
+
+                  <div
+                    className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t pt-4"
+                    style={{ borderColor: 'var(--hairline)' }}
+                  >
+                    <span className="font-editorial-mono text-[11px] text-[var(--ink-muted)]">
+                      Presented at: <strong className="font-medium text-[var(--ink-primary)]">{activeAuthor.venue}</strong>
+                    </span>
+
+                    <button
+                      type="button"
+                      onClick={handleCopyCitation}
+                      data-cursor="COPY"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--hairline-strong)] bg-[var(--bg-canvas)] px-3 py-1 font-editorial-mono text-[10.5px] uppercase tracking-wider text-[var(--ink-primary)] transition-colors hover:border-[var(--ink-primary)]"
+                    >
+                      {copiedCitation ? (
+                        <>
+                          <Check className="h-3 w-3" style={{ color: 'var(--accent-vermilion)' }} />
+                          <span style={{ color: 'var(--accent-vermilion)' }}>Citation Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3 w-3" />
+                          <span>Copy Citation</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </motion.div>
               </div>
             </TiltFrame>
           </div>
 
-          {/* Right: Original GEORJ Verse Broadside Plates (5 cols) */}
+          {/* Right: Original GEORJ Verse Broadside Plates with Silk Bookmark Ribbon (5 cols) */}
           <div className="flex flex-col gap-5 lg:col-span-5">
             {poems.map((poem, index) => (
               <TiltFrame key={poem.id} maxTilt={5}>
                 <article
-                  className="relative flex flex-col justify-between rounded-[28px] border p-7 md:p-8"
+                  className="group relative flex flex-col justify-between overflow-clip rounded-[28px] border p-7 md:p-8"
                   style={{
                     backgroundColor: index === 0 ? 'var(--bg-stone)' : 'var(--bg-pure)',
                     borderColor: 'var(--hairline)',
                   }}
                   data-cursor="VERSE"
                 >
+                  {/* Tactile Silk Bookmark Ribbon Accent */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-6 top-0 h-5 w-3 rounded-b-sm transition-[height] duration-300 ease-out group-hover:h-8"
+                    style={{ backgroundColor: 'var(--accent-vermilion)' }}
+                  />
+
                   <div>
-                    <div className="mb-4 flex items-center justify-between">
+                    <div className="mb-4 flex items-center justify-between pr-6">
                       <span className="inline-flex items-center gap-1.5 font-editorial-mono text-[10.5px] uppercase tracking-[0.18em]" style={{ color: 'var(--accent-vermilion)' }}>
                         <Feather className="h-3.5 w-3.5" />
                         Published Poem · GEORJ Kerala
                       </span>
-                      <Sparkles className="h-3.5 w-3.5" style={{ color: 'var(--accent-bronze)' }} />
+                      <Sparkles className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-45" style={{ color: 'var(--accent-bronze)' }} />
                     </div>
 
                     <h3 className="font-editorial-serif text-2xl font-medium italic text-[var(--ink-primary)] md:text-3xl">

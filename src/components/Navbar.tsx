@@ -133,12 +133,12 @@ export function Navbar({ onOpenDossier }: NavbarProps) {
               </span>
             </div>
 
-            {/* Center: Clean Editorial Links */}
+            {/* Center: Clean Editorial Links with Active Micro-Dot */}
             <ul className="hidden items-center gap-7 lg:flex">
               {NAV_LINKS.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
-                  <li key={item.id}>
+                  <li key={item.id} className="relative">
                     <button
                       type="button"
                       onClick={() => handleNav(item.id)}
@@ -150,24 +150,51 @@ export function Navbar({ onOpenDossier }: NavbarProps) {
                       <span className="font-editorial-mono text-[9.5px] opacity-50">{item.index}</span>
                       <span>{item.label}</span>
                     </button>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full transition-all duration-300"
+                      style={{
+                        backgroundColor: 'var(--accent-vermilion)',
+                        opacity: isActive ? 1 : 0,
+                        transform: isActive ? 'scale(1)' : 'scale(0)',
+                      }}
+                    />
                   </li>
                 );
               })}
             </ul>
 
-            {/* Right: Balanced Utility Controls + Single Dark CTA Pill */}
+            {/* Right: Balanced Utility Controls + Acoustic Equalizer + Single Dark CTA Pill */}
             <div className="flex items-center gap-3 sm:gap-4">
               <button
                 type="button"
                 onClick={toggleSound}
                 aria-label={soundOn ? 'Mute interface acoustics' : 'Enable subtle interface acoustics'}
                 title={soundOn ? 'Acoustics: On' : 'Acoustics: Off'}
-                className="hidden h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-[var(--bg-stone)] sm:inline-flex"
+                className="hidden h-8 items-center justify-center gap-1.5 rounded-full px-2 transition-colors hover:bg-[var(--bg-stone)] sm:inline-flex"
                 style={{
                   color: soundOn ? 'var(--accent-vermilion)' : 'var(--ink-muted)',
                 }}
               >
                 {soundOn ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+                {/* 3-Bar Live Acoustic Micro-Bars */}
+                <span aria-hidden="true" className="flex h-3 items-end gap-[2px]">
+                  <span
+                    className={`w-[2px] rounded-full bg-current transition-all duration-300 ${
+                      soundOn ? 'h-3 animate-pulse' : 'h-1 opacity-45'
+                    }`}
+                  />
+                  <span
+                    className={`w-[2px] rounded-full bg-current transition-all duration-300 ${
+                      soundOn ? 'h-2 animate-pulse [animation-delay:140ms]' : 'h-1.5 opacity-45'
+                    }`}
+                  />
+                  <span
+                    className={`w-[2px] rounded-full bg-current transition-all duration-300 ${
+                      soundOn ? 'h-2.5 animate-pulse [animation-delay:280ms]' : 'h-1 opacity-45'
+                    }`}
+                  />
+                </span>
               </button>
 
               <button

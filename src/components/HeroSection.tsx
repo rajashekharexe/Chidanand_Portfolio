@@ -308,43 +308,48 @@ export function HeroSection({ ready, onOpenDossier }: HeroSectionProps) {
           </div>
           </TiltFrame>
 
-          <button
-            type="button"
+          <MagneticButton
             onClick={() => scrollTo('#philosophy', -72)}
             aria-label="Scroll to teaching philosophy"
-            className="absolute -right-4 -top-6 hidden h-24 w-24 items-center justify-center rounded-full border shadow-sm transition-transform hover:scale-105 xl:flex"
+            strength={0.36}
+            cursorLabel="SCROLL"
+            className="group absolute -right-4 -top-6 hidden h-24 w-24 items-center justify-center rounded-full border shadow-sm transition-transform duration-300 hover:scale-105 xl:flex"
             style={{
               backgroundColor: 'var(--bg-pure)',
               borderColor: 'var(--hairline-strong)',
             }}
-            data-cursor="SCROLL"
           >
-            <svg viewBox="0 0 100 100" className="animate-slow-spin h-20 w-20">
-              <defs>
-                <path
-                  id="hero-stamp-circle"
-                  d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
-                />
-              </defs>
-              <text
-                fill="currentColor"
-                fontSize="7.4"
-                letterSpacing="2.1"
-                className="font-editorial-mono uppercase"
-                style={{ color: 'var(--ink-secondary)' }}
+            <span className="relative flex h-20 w-20 items-center justify-center">
+              <svg
+                viewBox="0 0 100 100"
+                className="animate-slow-spin h-20 w-20 transition-transform duration-500 group-hover:scale-105"
               >
-                <textPath href="#hero-stamp-circle" startOffset="2%">
-                  ENGLISH • LITERATURE • PEDAGOGY •
-                </textPath>
-              </text>
-            </svg>
-            <span
-              className="absolute font-editorial-serif text-base italic"
-              style={{ color: 'var(--accent-vermilion)' }}
-            >
-              ↓
+                <defs>
+                  <path
+                    id="hero-stamp-circle"
+                    d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
+                  />
+                </defs>
+                <text
+                  fill="currentColor"
+                  fontSize="7.4"
+                  letterSpacing="2.1"
+                  className="font-editorial-mono uppercase"
+                  style={{ color: 'var(--ink-secondary)' }}
+                >
+                  <textPath href="#hero-stamp-circle" startOffset="2%">
+                    ENGLISH • LITERATURE • PEDAGOGY •
+                  </textPath>
+                </text>
+              </svg>
+              <span
+                className="absolute font-editorial-serif text-base italic transition-transform duration-300 group-hover:translate-y-1"
+                style={{ color: 'var(--accent-vermilion)' }}
+              >
+                ↓
+              </span>
             </span>
-          </button>
+          </MagneticButton>
         </div>
       </div>
 

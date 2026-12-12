@@ -65,7 +65,6 @@ export function TiltFrame({
         onMouseMove={handleMove}
         onMouseLeave={handleLeave}
         className={`relative will-change-transform ${className}`}
-        style={{ transformStyle: 'preserve-3d' }}
       >
         {children}
         {glare && (

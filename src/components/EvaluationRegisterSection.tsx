@@ -161,7 +161,7 @@ export function EvaluationRegisterSection() {
     }
 
     setErrorMsg('');
-    soundEngine.playChime(659.25, 0.12);
+    soundEngine.playChord([587.33, 739.99, 880], 0.16);
 
     const nextRecord: EvaluationRecord = {
       course,
@@ -454,13 +454,44 @@ export function EvaluationRegisterSection() {
           </div>
 
           <div className="mt-6 border-t pt-5" style={{ borderColor: 'var(--hairline)' }}>
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <span className="font-editorial-mono text-[11px] uppercase tracking-[0.14em]" style={{ color: 'var(--accent-vermilion)' }}>
                 Internal Assessment (6 components · 5 marks each = 30)
               </span>
-              <span className="font-editorial-mono text-xs text-[var(--ink-secondary)]">
-                Live Preview: IA <strong>{livePreview.totalIA} / 30</strong> · Grand <strong>{livePreview.grandTotal} / 100</strong> ({livePreview.grade.label})
-              </span>
+
+              {/* Real-Time Animated SVG Circular Grade Dial */}
+              <div className="inline-flex items-center gap-3 rounded-full border bg-[var(--bg-pure)] py-1.5 pl-2 pr-4" style={{ borderColor: 'var(--hairline)' }}>
+                <div className="relative flex h-9 w-9 items-center justify-center">
+                  <svg viewBox="0 0 36 36" className="h-9 w-9 -rotate-90">
+                    <circle
+                      cx="18"
+                      cy="18"
+                      r="14"
+                      fill="none"
+                      stroke="var(--hairline)"
+                      strokeWidth="2.5"
+                    />
+                    <circle
+                      cx="18"
+                      cy="18"
+                      r="14"
+                      fill="none"
+                      stroke={livePreview.grade.tier === 'star' ? 'var(--accent-vermilion)' : 'var(--ink-primary)'}
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeDasharray={2 * Math.PI * 14}
+                      strokeDashoffset={2 * Math.PI * 14 * (1 - livePreview.grandTotal / 100)}
+                      className="transition-[stroke-dashoffset] duration-300 ease-out"
+                    />
+                  </svg>
+                  <span className="absolute font-editorial-mono text-[10px] font-semibold text-[var(--ink-primary)]">
+                    {livePreview.grade.label}
+                  </span>
+                </div>
+                <span className="font-editorial-mono text-xs text-[var(--ink-secondary)]">
+                  IA <strong>{livePreview.totalIA}/30</strong> · Total <strong>{livePreview.grandTotal}/100</strong>
+                </span>
+              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">

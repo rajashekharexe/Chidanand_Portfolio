@@ -38,6 +38,12 @@ export function CoursesBentoSection() {
     setActiveCourse(course);
   };
 
+  const handleCardPointerMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  };
+
   return (
     <section
       id="courses"
@@ -170,14 +176,24 @@ export function CoursesBentoSection() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
-                  className={`group relative flex flex-col justify-between rounded-3xl border p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-28px_oklch(15%_0.02_260_/_0.14)] md:p-9 ${spanClass}`}
+                  onMouseMove={handleCardPointerMove}
+                  className={`group relative flex flex-col justify-between overflow-clip rounded-3xl border p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-28px_oklch(15%_0.02_260_/_0.14)] md:p-9 ${spanClass}`}
                   style={{
                     backgroundColor: course.featured ? 'var(--bg-canvas)' : 'var(--bg-pure)',
                     borderColor: 'var(--hairline)',
                   }}
                   data-cursor="SYLLABUS"
                 >
-                  <div>
+                  {/* Subtle Daylight Cursor Halo */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    style={{
+                      background:
+                        'radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), oklch(62% 0.12 32 / 0.08), transparent 70%)',
+                    }}
+                  />
+                  <div className="relative z-10">
                     <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5">
                         <span
@@ -209,7 +225,7 @@ export function CoursesBentoSection() {
                   </div>
 
                   <div
-                    className="flex flex-wrap items-center justify-between gap-4 border-t pt-5"
+                    className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-t pt-5"
                     style={{ borderColor: 'var(--hairline)' }}
                   >
                     <div className="flex flex-wrap items-center gap-4 text-xs" style={{ color: 'var(--ink-muted)' }}>
