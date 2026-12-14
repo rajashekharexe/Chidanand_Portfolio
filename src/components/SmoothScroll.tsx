@@ -41,22 +41,46 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
-    // Shared IntersectionObserver across Navbar & ChapterRail
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
+    let sectionOffsets: { id: string; top: number }[] = [];
+    let currentActive = 'hero';
+
+    const measureSections = () => {
+      const scrollY = window.scrollY;
+      sectionOffsets = SECTION_IDS.map((id) => {
+        const el = document.getElementById(id);
+        return el ? { id, top: el.getBoundingClientRect().top + scrollY } : null;
+      }).filter((item): item is { id: string; top: number } => item !== null);
+    };
+
+    const updateActiveFromScroll = (scrollY: number, limit: number) => {
+      if (sectionOffsets.length === 0) measureSections();
+      let next = sectionOffsets[0]?.id ?? 'hero';
+
+      if (limit > 0 && limit - scrollY <= 72) {
+        next = 'contact';
+      } else {
+        const anchor = scrollY + Math.max(180, window.innerHeight * 0.3);
+        for (const sec of sectionOffsets) {
+          if (anchor >= sec.top) {
+            next = sec.id;
           }
         }
-      },
-      { rootMargin: '-36% 0px -46% 0px' }
-    );
+      }
 
-    SECTION_IDS.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) sectionObserver.observe(el);
+      if (next !== currentActive) {
+        currentActive = next;
+        setActiveSection(next);
+      }
+    };
+
+    measureSections();
+    updateActiveFromScroll(window.scrollY, document.documentElement.scrollHeight - window.innerHeight);
+
+    const resizeObserver = new ResizeObserver(() => {
+      measureSections();
+      updateActiveFromScroll(window.scrollY, document.documentElement.scrollHeight - window.innerHeight);
     });
+    resizeObserver.observe(document.body);
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -64,12 +88,13 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       const onNativeScroll = () => {
         const scroll = window.scrollY;
         const limit = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        updateActiveFromScroll(scroll, limit);
         const payload = { scroll, limit, progress: Math.min(1, scroll / limit), velocity: 0 };
         listenersRef.current.forEach((fn) => fn(payload));
       };
       window.addEventListener('scroll', onNativeScroll, { passive: true });
       return () => {
-        sectionObserver.disconnect();
+        resizeObserver.disconnect();
         window.removeEventListener('scroll', onNativeScroll);
       };
     }
@@ -87,9 +112,11 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
 
     lenis.on('scroll', (e) => {
       ScrollTrigger.update();
+      const limit = Math.max(1, e.limit);
+      updateActiveFromScroll(e.scroll, limit);
       const payload: ScrollFramePayload = {
         scroll: e.scroll,
-        limit: Math.max(1, e.limit),
+        limit,
         progress: e.progress,
         velocity: e.velocity,
       };
@@ -105,17 +132,23 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
 
     let cancelled = false;
     void document.fonts.ready.then(() => {
-      if (!cancelled) ScrollTrigger.refresh();
+      if (!cancelled) {
+        measureSections();
+        ScrollTrigger.refresh();
+      }
     });
 
     const onWindowLoad = () => {
-      if (!cancelled) ScrollTrigger.refresh();
+      if (!cancelled) {
+        measureSections();
+        ScrollTrigger.refresh();
+      }
     };
     window.addEventListener('load', onWindowLoad);
 
     return () => {
       cancelled = true;
-      sectionObserver.disconnect();
+      resizeObserver.disconnect();
       window.removeEventListener('load', onWindowLoad);
       gsap.ticker.remove(rafCallback);
       lenis.destroy();

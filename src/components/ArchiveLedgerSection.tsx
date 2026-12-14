@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Award, BookOpenText, Briefcase, ChevronDown, GraduationCap } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { KineticHeading } from './KineticHeading';
 import { soundEngine } from '../utils/soundEngine';
+
+gsap.registerPlugin(ScrollTrigger);
 
 type LedgerTab = 'georj' | 'conferences' | 'career';
 type ConfLevelFilter = 'All' | 'International' | 'National' | 'State Level';
@@ -15,9 +18,32 @@ export function ArchiveLedgerSection() {
   const [expandedId, setExpandedId] = useState<string | null>(PORTFOLIO_DATA.georjPublications[0].id);
   const [previewData, setPreviewData] = useState<{ image: string; tag: string; sub: string } | null>(null);
 
+  const ledgerBodyRef = useRef<HTMLDivElement>(null);
   const previewCardRef = useRef<HTMLDivElement>(null);
   const quickXRef = useRef<gsap.QuickToFunc | null>(null);
   const quickYRef = useRef<gsap.QuickToFunc | null>(null);
+
+  useEffect(() => {
+    if (!ledgerBodyRef.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from(ledgerBodyRef.current, {
+        y: 24,
+        opacity: 0,
+        duration: 0.72,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: ledgerBodyRef.current,
+          start: 'top 87%',
+          once: true,
+        },
+      });
+    }, ledgerBodyRef);
+
+    return () => ctx.revert();
+  }, []);
 
   useEffect(() => {
     if (!previewCardRef.current) return;
@@ -175,6 +201,7 @@ export function ArchiveLedgerSection() {
           </div>
         </KineticHeading>
 
+        <div ref={ledgerBodyRef}>
         <AnimatePresence mode="wait">
           {activeTab === 'georj' && (
             <motion.div
@@ -449,6 +476,7 @@ export function ArchiveLedgerSection() {
             </motion.div>
           )}
         </AnimatePresence>
+        </div>
       </div>
     </section>
   );

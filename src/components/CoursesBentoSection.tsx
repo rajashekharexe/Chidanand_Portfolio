@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, BookMarked, CheckCircle2, ClipboardList, Clock, GraduationCap, X } from 'lucide-react';
 import { PORTFOLIO_DATA, type CourseItem } from '../data/portfolioData';
 import { MagneticButton } from './MagneticButton';
@@ -8,12 +10,57 @@ import { useSmoothScroll } from './SmoothScroll';
 import { KineticHeading } from './KineticHeading';
 import { soundEngine } from '../utils/soundEngine';
 
+gsap.registerPlugin(ScrollTrigger);
+
 const CATEGORIES = ['All', 'BBA', 'BCA', 'Pedagogy'] as const;
 
 export function CoursesBentoSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const deskImgRef = useRef<HTMLImageElement>(null);
   const { scrollTo, setLocked } = useSmoothScroll();
   const [selectedCategory, setSelectedCategory] = useState<(typeof CATEGORIES)[number]>('All');
   const [activeCourse, setActiveCourse] = useState<CourseItem | null>(null);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = gsap.context(() => {
+      if (gridRef.current) {
+        gsap.from(gridRef.current, {
+          y: 26,
+          opacity: 0,
+          duration: 0.78,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: 'top 87%',
+            once: true,
+          },
+        });
+      }
+
+      if (deskImgRef.current) {
+        gsap.fromTo(
+          deskImgRef.current,
+          { yPercent: -5 },
+          {
+            yPercent: 5,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true,
+            },
+          }
+        );
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const filteredCourses =
     selectedCategory === 'All'
@@ -47,6 +94,7 @@ export function CoursesBentoSection() {
   return (
     <section
       id="courses"
+      ref={sectionRef}
       className="offscreen-section relative border-t py-24 md:py-36"
       style={{
         backgroundColor: 'var(--bg-pure)',
@@ -108,6 +156,7 @@ export function CoursesBentoSection() {
           </div>
         </KineticHeading>
 
+        <div ref={gridRef}>
         <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12">
           {/* Scholar's Desk Visual Anchor */}
           <motion.div
@@ -122,11 +171,12 @@ export function CoursesBentoSection() {
           >
             <div className="relative min-h-[340px] flex-1 overflow-hidden rounded-2xl bg-[var(--bg-stone)]">
               <img
+                ref={deskImgRef}
                 src={PORTFOLIO_DATA.identity.deskImage}
                 alt="Study desk with notebooks, books, and brass writing tools"
                 loading="lazy"
                 decoding="async"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+                className="absolute inset-0 h-full w-full scale-[1.1] object-cover transition-transform duration-700 hover:scale-[1.13] will-change-transform"
               />
               <div
                 aria-hidden="true"
@@ -253,6 +303,7 @@ export function CoursesBentoSection() {
             })}
           </AnimatePresence>
         </motion.div>
+        </div>
       </div>
 
       {typeof document !== 'undefined' &&

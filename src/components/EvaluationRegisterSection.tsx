@@ -1,7 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ClipboardCheck, Download, Plus, Printer, Search, Trash2, UserPlus } from 'lucide-react';
 import { KineticHeading } from './KineticHeading';
 import { soundEngine } from '../utils/soundEngine';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const STORAGE_KEY = 'chidanand-navi-evaluations';
 
@@ -39,6 +43,7 @@ function loadSavedEvaluations(): EvaluationRecord[] {
 }
 
 export function EvaluationRegisterSection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [evaluations, setEvaluations] = useState<EvaluationRecord[]>(() => loadSavedEvaluations());
   const [courseFilter, setCourseFilter] = useState<'All' | 'BBA' | 'BCA'>('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -63,6 +68,47 @@ export function EvaluationRegisterSection() {
       // Ignore storage quota errors in restricted environments
     }
   }, [evaluations]);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('.register-panel', {
+        y: 22,
+        opacity: 0,
+        duration: 0.72,
+        stagger: 0.09,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 80%',
+          once: true,
+        },
+      });
+
+      gsap.utils.toArray<HTMLElement>('.grade-dist-track').forEach((bar) => {
+        gsap.fromTo(
+          bar,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            transformOrigin: 'left center',
+            duration: 0.9,
+            ease: 'expo.out',
+            clearProps: 'transform',
+            scrollTrigger: {
+              trigger: bar,
+              start: 'top 90%',
+              once: true,
+            },
+          }
+        );
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const livePreview = useMemo(() => {
     const num = (v: string) => {
@@ -268,6 +314,7 @@ export function EvaluationRegisterSection() {
   return (
     <section
       id="register"
+      ref={sectionRef}
       className="offscreen-section relative border-t py-24 md:py-36"
       style={{
         backgroundColor: 'var(--bg-pure)',
@@ -333,7 +380,7 @@ export function EvaluationRegisterSection() {
 
         {/* Live Cohort Analytics Strip (visible when entries exist) */}
         {evaluations.length > 0 && (
-          <div className="mb-8 grid grid-cols-1 gap-4 rounded-3xl border p-5 md:grid-cols-12 md:items-center" style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--hairline)' }}>
+          <div className="register-panel mb-8 grid grid-cols-1 gap-4 rounded-3xl border p-5 md:grid-cols-12 md:items-center" style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--hairline)' }}>
             <div className="grid grid-cols-3 gap-4 md:col-span-6">
               <div>
                 <span className="block font-editorial-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)]">IA Mean</span>
@@ -356,7 +403,7 @@ export function EvaluationRegisterSection() {
                   A+:{cohortAnalytics.counts['A+']} · A:{cohortAnalytics.counts.A} · B:{cohortAnalytics.counts.B} · C:{cohortAnalytics.counts.C} · F:{cohortAnalytics.counts.F}
                 </span>
               </div>
-              <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-stone)]">
+              <div className="grade-dist-track flex h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-stone)]">
                 {(['A+', 'A', 'B', 'C', 'F'] as const).map((g) => {
                   const pct = (cohortAnalytics.counts[g] / evaluations.length) * 100;
                   if (pct <= 0) return null;
@@ -381,7 +428,7 @@ export function EvaluationRegisterSection() {
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="mb-10 rounded-3xl border p-6 md:p-9"
+          className="register-panel mb-10 rounded-3xl border p-6 md:p-9"
           style={{
             backgroundColor: 'var(--bg-canvas)',
             borderColor: 'var(--hairline)',
@@ -574,7 +621,7 @@ export function EvaluationRegisterSection() {
 
         {/* Register Ledger Table */}
         <div
-          className="overflow-hidden rounded-3xl border"
+          className="register-panel overflow-hidden rounded-3xl border"
           style={{ backgroundColor: 'var(--bg-pure)', borderColor: 'var(--hairline)' }}
         >
           <div

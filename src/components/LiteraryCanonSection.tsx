@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'framer-motion';
 import { BookOpen, Check, Copy, Feather, Sparkles } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
@@ -6,12 +8,80 @@ import { KineticHeading } from './KineticHeading';
 import { TiltFrame } from './TiltFrame';
 import { soundEngine } from '../utils/soundEngine';
 
+gsap.registerPlugin(ScrollTrigger);
+
 export function LiteraryCanonSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const constellationGroupRef = useRef<SVGGElement>(null);
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [copiedCitation, setCopiedCitation] = useState(false);
   const authors = PORTFOLIO_DATA.literaryCanon;
   const activeAuthor = authors[selectedIdx] ?? authors[0];
   const poems = PORTFOLIO_DATA.georjPublications.filter((p) => p.kind === 'Poem');
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('.canon-author-btn', {
+        y: 18,
+        opacity: 0,
+        duration: 0.58,
+        stagger: 0.045,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '.canon-matrix',
+          start: 'top 86%',
+          once: true,
+        },
+      });
+
+      gsap.from('.canon-spotlight', {
+        y: 22,
+        opacity: 0,
+        duration: 0.72,
+        delay: 0.14,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '.canon-matrix',
+          start: 'top 86%',
+          once: true,
+        },
+      });
+
+      gsap.from('.georj-poem-card', {
+        y: 26,
+        opacity: 0,
+        duration: 0.74,
+        stagger: 0.12,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '.canon-poems',
+          start: 'top 86%',
+          once: true,
+        },
+      });
+
+      if (constellationGroupRef.current) {
+        gsap.to(constellationGroupRef.current, {
+          rotation: 48,
+          svgOrigin: '100 100',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const handleCopyCitation = async () => {
     const citation = `Navi, Chidanand. "${activeAuthor.paperTitle}." ${activeAuthor.venue}, ${activeAuthor.date} (${activeAuthor.level}).`;
@@ -28,6 +98,7 @@ export function LiteraryCanonSection() {
   return (
     <section
       id="canon"
+      ref={sectionRef}
       className="offscreen-section relative border-t py-24 md:py-36"
       style={{
         backgroundColor: 'var(--bg-canvas)',
@@ -63,7 +134,7 @@ export function LiteraryCanonSection() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left: Interactive Literary Canon Matrix (7 cols) */}
           <div className="flex flex-col gap-5 lg:col-span-7">
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+            <div className="canon-matrix grid grid-cols-2 gap-2.5 sm:grid-cols-3">
               {authors.map((item, idx) => {
                 const isSelected = idx === selectedIdx;
                 const yearShort = item.date.slice(-4);
@@ -77,7 +148,7 @@ export function LiteraryCanonSection() {
                       setSelectedIdx(idx);
                       setCopiedCitation(false);
                     }}
-                    className={`group rounded-2xl border p-4 text-left transition-[border-color,box-shadow,transform] duration-200 active:scale-[0.98] ${
+                    className={`canon-author-btn group rounded-2xl border p-4 text-left transition-[border-color,box-shadow,transform] duration-200 active:scale-[0.98] ${
                       isSelected
                         ? 'border-[var(--ink-primary)] bg-[var(--ink-primary)] text-[var(--bg-pure)] shadow-md'
                         : 'border-[var(--hairline)] bg-[var(--bg-pure)] text-[var(--ink-primary)] hover:-translate-y-0.5 hover:border-[var(--hairline-strong)]'
@@ -104,6 +175,7 @@ export function LiteraryCanonSection() {
             </div>
 
             {/* Active Critical Study Spotlight Plate */}
+            <div className="canon-spotlight">
             <TiltFrame maxTilt={4}>
               <div
                 aria-live="polite"
@@ -121,12 +193,14 @@ export function LiteraryCanonSection() {
                   className="pointer-events-none absolute -right-10 -top-10 h-52 w-52 opacity-20 transition-transform duration-700 ease-out"
                   style={{ transform: `rotate(${selectedIdx * 36}deg)` }}
                 >
-                  <circle cx="100" cy="100" r="76" fill="none" stroke="var(--accent-bronze)" strokeWidth="0.9" />
-                  <circle cx="100" cy="100" r="46" fill="none" stroke="var(--accent-vermilion)" strokeWidth="0.9" strokeDasharray="3 4" />
-                  <circle cx="176" cy="100" r="3" fill="var(--accent-vermilion)" />
-                  <circle cx="100" cy="24" r="2.5" fill="var(--accent-bronze)" />
-                  <line x1="20" y1="100" x2="180" y2="100" stroke="var(--hairline-strong)" strokeWidth="0.6" />
-                  <line x1="100" y1="20" x2="100" y2="180" stroke="var(--hairline-strong)" strokeWidth="0.6" />
+                  <g ref={constellationGroupRef}>
+                    <circle cx="100" cy="100" r="76" fill="none" stroke="var(--accent-bronze)" strokeWidth="0.9" />
+                    <circle cx="100" cy="100" r="46" fill="none" stroke="var(--accent-vermilion)" strokeWidth="0.9" strokeDasharray="3 4" />
+                    <circle cx="176" cy="100" r="3" fill="var(--accent-vermilion)" />
+                    <circle cx="100" cy="24" r="2.5" fill="var(--accent-bronze)" />
+                    <line x1="20" y1="100" x2="180" y2="100" stroke="var(--hairline-strong)" strokeWidth="0.6" />
+                    <line x1="100" y1="20" x2="100" y2="180" stroke="var(--hairline-strong)" strokeWidth="0.6" />
+                  </g>
                 </svg>
 
                 <motion.div
@@ -190,12 +264,14 @@ export function LiteraryCanonSection() {
                 </motion.div>
               </div>
             </TiltFrame>
+            </div>
           </div>
 
           {/* Right: Original GEORJ Verse Broadside Plates with Silk Bookmark Ribbon (5 cols) */}
-          <div className="flex flex-col gap-5 lg:col-span-5">
+          <div className="canon-poems flex flex-col gap-5 lg:col-span-5">
             {poems.map((poem, index) => (
-              <TiltFrame key={poem.id} maxTilt={5}>
+              <div key={poem.id} className="georj-poem-card">
+              <TiltFrame maxTilt={5}>
                 <article
                   className="group relative flex flex-col justify-between overflow-clip rounded-[28px] border p-7 md:p-8"
                   style={{
@@ -238,6 +314,7 @@ export function LiteraryCanonSection() {
                   </div>
                 </article>
               </TiltFrame>
+              </div>
             ))}
           </div>
         </div>

@@ -10,6 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function PhilosophySection() {
   const containerRef = useRef<HTMLElement>(null);
+  const portraitImgRef = useRef<HTMLImageElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
@@ -35,18 +36,39 @@ export function PhilosophySection() {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      gsap.from('.philosophy-card', {
-        y: 20,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.1,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: '.philosophy-list',
-          start: 'top 92%',
-          once: true,
-        },
+      if (portraitImgRef.current) {
+        gsap.fromTo(
+          portraitImgRef.current,
+          { clipPath: 'inset(10% 0% 10% 0% round 16px)', scale: 1.09 },
+          {
+            clipPath: 'inset(0% 0% 0% 0% round 16px)',
+            scale: 1,
+            duration: 1.05,
+            ease: 'expo.out',
+            clearProps: 'clipPath,transform',
+            scrollTrigger: {
+              trigger: portraitImgRef.current,
+              start: 'top 86%',
+              once: true,
+            },
+          }
+        );
+      }
+
+      gsap.utils.toArray<HTMLElement>('.philosophy-card').forEach((card) => {
+        gsap.from(card, {
+          y: 26,
+          opacity: 0,
+          scale: 0.985,
+          duration: 0.72,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 88%',
+            once: true,
+          },
+        });
       });
     }, containerRef);
 
@@ -101,6 +123,7 @@ export function PhilosophySection() {
               >
                 <div className="relative aspect-[1/1] overflow-hidden rounded-2xl bg-[var(--bg-stone)]">
                   <img
+                    ref={portraitImgRef}
                     src={PORTFOLIO_DATA.identity.portraitStudio}
                     alt="Prof. Chidanand Navi standing beside bookshelves and framed Better Ideas Build a Brighter Future quote"
                     loading="lazy"

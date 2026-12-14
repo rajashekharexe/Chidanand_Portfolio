@@ -20,15 +20,26 @@ interface HeroSectionProps {
 
 export function HeroSection({ ready, onOpenDossier }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const portraitParallaxRef = useRef<HTMLDivElement>(null);
   const portraitWrapRef = useRef<HTMLDivElement>(null);
   const portraitImgRef = useRef<HTMLImageElement>(null);
+  const stampScrollRef = useRef<HTMLSpanElement>(null);
   const [mountWebGL, setMountWebGL] = useState(false);
-  const { scrollTo } = useSmoothScroll();
+  const { scrollTo, subscribeScroll } = useSmoothScroll();
 
   useEffect(() => {
     const id = window.setTimeout(() => setMountWebGL(true), 120);
     return () => window.clearTimeout(id);
   }, []);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    return subscribeScroll(({ scroll }) => {
+      if (stampScrollRef.current) {
+        stampScrollRef.current.style.transform = `translate3d(0, 0, 0) rotate(${(scroll * 0.14).toFixed(1)}deg)`;
+      }
+    });
+  }, [subscribeScroll]);
 
   // Pre-hide hero motion nodes before paint so there is zero FOUC/flicker flash
   useLayoutEffect(() => {
@@ -78,7 +89,20 @@ export function HeroSection({ ready, onOpenDossier }: HeroSectionProps) {
         });
 
         gsap.to(portraitImgRef.current, {
-          yPercent: 5,
+          yPercent: 7,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      }
+
+      if (portraitParallaxRef.current) {
+        gsap.to(portraitParallaxRef.current, {
+          y: 22,
           ease: 'none',
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -226,6 +250,7 @@ export function HeroSection({ ready, onOpenDossier }: HeroSectionProps) {
 
         {/* Right Column: Authentic Framed Faculty Portrait with Subtle 3D Tilt */}
         <div className="hero-stagger relative lg:col-span-5">
+          <div ref={portraitParallaxRef} className="will-change-transform">
           <TiltFrame maxTilt={5}>
             <div
               ref={portraitWrapRef}
@@ -307,6 +332,7 @@ export function HeroSection({ ready, onOpenDossier }: HeroSectionProps) {
             </div>
           </div>
           </TiltFrame>
+          </div>
 
           <MagneticButton
             onClick={() => scrollTo('#philosophy', -72)}
@@ -320,6 +346,7 @@ export function HeroSection({ ready, onOpenDossier }: HeroSectionProps) {
             }}
           >
             <span className="relative flex h-20 w-20 items-center justify-center">
+              <span ref={stampScrollRef} className="flex h-20 w-20 items-center justify-center will-change-transform">
               <svg
                 viewBox="0 0 100 100"
                 className="animate-slow-spin h-20 w-20 transition-transform duration-500 group-hover:scale-105"
@@ -342,6 +369,7 @@ export function HeroSection({ ready, onOpenDossier }: HeroSectionProps) {
                   </textPath>
                 </text>
               </svg>
+              </span>
               <span
                 className="absolute font-editorial-serif text-base italic transition-transform duration-300 group-hover:translate-y-1"
                 style={{ color: 'var(--accent-vermilion)' }}

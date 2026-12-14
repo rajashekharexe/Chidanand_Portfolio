@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUp, Check, Copy, FileText, Globe2, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { MagneticButton } from './MagneticButton';
@@ -6,11 +8,15 @@ import { useSmoothScroll } from './SmoothScroll';
 import { KineticHeading } from './KineticHeading';
 import { soundEngine } from '../utils/soundEngine';
 
+gsap.registerPlugin(ScrollTrigger);
+
 interface ContactAtelierSectionProps {
   onOpenDossier: () => void;
 }
 
 export function ContactAtelierSection({ onOpenDossier }: ContactAtelierSectionProps) {
+  const footerRef = useRef<HTMLElement>(null);
+  const signatureRef = useRef<HTMLParagraphElement>(null);
   const { scrollTo } = useSmoothScroll();
   const [copied, setCopied] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -21,6 +27,46 @@ export function ContactAtelierSection({ onOpenDossier }: ContactAtelierSectionPr
     purpose: 'Student Mentorship / BBA & BCA Guidance',
     message: '',
   });
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('.contact-card', {
+        y: 24,
+        opacity: 0,
+        duration: 0.72,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: footerRef.current,
+          start: 'top 84%',
+          once: true,
+        },
+      });
+
+      if (signatureRef.current) {
+        gsap.fromTo(
+          signatureRef.current,
+          { y: 26, opacity: 0.35 },
+          {
+            y: 0,
+            opacity: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: signatureRef.current,
+              start: 'top 98%',
+              end: 'bottom bottom',
+              scrub: 0.4,
+            },
+          }
+        );
+      }
+    }, footerRef);
+
+    return () => ctx.revert();
+  }, []);
 
   useEffect(() => {
     const updateClock = () => {
@@ -63,6 +109,7 @@ export function ContactAtelierSection({ onOpenDossier }: ContactAtelierSectionPr
   return (
     <footer
       id="contact"
+      ref={footerRef}
       className="offscreen-section relative border-t pt-24 pb-10 md:pt-36"
       style={{
         backgroundColor: 'var(--bg-canvas)',
@@ -97,7 +144,7 @@ export function ContactAtelierSection({ onOpenDossier }: ContactAtelierSectionPr
             </p>
 
             <div
-              className="space-y-4 rounded-3xl border p-6"
+              className="contact-card space-y-4 rounded-3xl border p-6"
               style={{
                 backgroundColor: 'var(--bg-pure)',
                 borderColor: 'var(--hairline)',
@@ -194,7 +241,7 @@ export function ContactAtelierSection({ onOpenDossier }: ContactAtelierSectionPr
           {/* Right Inquiry Form */}
           <div className="lg:col-span-7">
             <div
-              className="rounded-3xl border p-7 md:p-10"
+              className="contact-card rounded-3xl border p-7 md:p-10"
               style={{
                 backgroundColor: 'var(--bg-pure)',
                 borderColor: 'var(--hairline)',
@@ -370,7 +417,8 @@ export function ContactAtelierSection({ onOpenDossier }: ContactAtelierSectionPr
         <div className="border-t pt-12" style={{ borderColor: 'var(--hairline)' }}>
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <p
-              className="font-editorial-serif text-[clamp(2.8rem,8.5vw,8rem)] leading-[0.86] font-medium italic tracking-tight"
+              ref={signatureRef}
+              className="font-editorial-serif text-[clamp(2.8rem,8.5vw,8rem)] leading-[0.86] font-medium italic tracking-tight will-change-transform"
               style={{ color: 'var(--ink-primary)' }}
             >
               Chidanand Navi<span style={{ color: 'var(--accent-vermilion)' }}>.</span>

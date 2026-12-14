@@ -8,6 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 export function MetricsMarquee() {
   const metricsRef = useRef<HTMLDivElement>(null);
   const marqueeWrapRef = useRef<HTMLDivElement>(null);
+  const marqueeDriftRef = useRef<HTMLDivElement>(null);
   const [marqueeVisible, setMarqueeVisible] = useState(true);
 
   useEffect(() => {
@@ -58,6 +59,23 @@ export function MetricsMarquee() {
           once: true,
         },
       });
+
+      if (marqueeDriftRef.current && marqueeWrapRef.current) {
+        gsap.fromTo(
+          marqueeDriftRef.current,
+          { x: 0 },
+          {
+            x: -140,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: marqueeWrapRef.current,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.4,
+            },
+          }
+        );
+      }
     }, metricsRef);
 
     return () => ctx.revert();
@@ -78,6 +96,7 @@ export function MetricsMarquee() {
           backgroundColor: 'var(--bg-stone)',
         }}
       >
+        <div ref={marqueeDriftRef} className="will-change-transform">
         <div
           className="marquee-track items-center gap-10"
           style={{ animationPlayState: marqueeVisible ? 'running' : 'paused' }}
@@ -96,6 +115,7 @@ export function MetricsMarquee() {
               </span>
             </div>
           ))}
+        </div>
         </div>
       </div>
 

@@ -11,6 +11,8 @@ gsap.registerPlugin(ScrollTrigger);
 export function TeachingOdysseySection() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackLineRef = useRef<HTMLDivElement>(null);
+  const campusFrameRef = useRef<HTMLDivElement>(null);
+  const campusImgRef = useRef<HTMLImageElement>(null);
   const [activeStep, setActiveStep] = useState(PORTFOLIO_DATA.odysseySteps.length - 1);
 
   useEffect(() => {
@@ -35,18 +37,63 @@ export function TeachingOdysseySection() {
         );
       }
 
-      gsap.from('.odyssey-node', {
-        y: 26,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.1,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: '.odyssey-list',
-          start: 'top 88%',
-          once: true,
-        },
+      if (campusFrameRef.current) {
+        gsap.fromTo(
+          campusFrameRef.current,
+          { clipPath: 'inset(8% 0% 8% 0% round 20px)', opacity: 0.3 },
+          {
+            clipPath: 'inset(0% 0% 0% 0% round 20px)',
+            opacity: 1,
+            duration: 1.0,
+            ease: 'expo.out',
+            clearProps: 'clipPath,opacity',
+            scrollTrigger: {
+              trigger: campusFrameRef.current,
+              start: 'top 86%',
+              once: true,
+            },
+          }
+        );
+      }
+
+      if (campusImgRef.current) {
+        gsap.fromTo(
+          campusImgRef.current,
+          { yPercent: -4 },
+          {
+            yPercent: 4,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true,
+            },
+          }
+        );
+      }
+
+      gsap.utils.toArray<HTMLElement>('.odyssey-node').forEach((node, idx) => {
+        gsap.from(node, {
+          y: 24,
+          opacity: 0,
+          duration: 0.7,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: node,
+            start: 'top 88%',
+            once: true,
+          },
+        });
+
+        ScrollTrigger.create({
+          trigger: node,
+          start: 'top 60%',
+          end: 'bottom 40%',
+          onEnter: () => setActiveStep(idx),
+          onEnterBack: () => setActiveStep(idx),
+        });
       });
     }, sectionRef);
 
@@ -181,13 +228,14 @@ export function TeachingOdysseySection() {
                   }}
                   data-cursor="CAMPUS"
                 >
-                  <div className="relative aspect-[4/4.3] overflow-hidden rounded-[20px] bg-[var(--bg-stone)]">
+                  <div ref={campusFrameRef} className="relative aspect-[4/4.3] overflow-hidden rounded-[20px] bg-[var(--bg-stone)]">
                     <img
+                      ref={campusImgRef}
                       src={PORTFOLIO_DATA.identity.portraitCampus}
                       alt="Prof. Chidanand Navi outdoors on campus"
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover object-[50%_10%]"
+                      className="h-full w-full scale-[1.09] object-cover object-[50%_10%] will-change-transform"
                     />
                     <div
                       aria-hidden="true"
