@@ -6,26 +6,26 @@
 
 :root {
   /* ========================================================================
-     LUMINOUS WHITE / ALABASTER EDITORIAL MONOGRAPH — OKLCH DESIGN TOKENS
+     SWISS PORCELAIN & COBALT INK — ULTRA-MODERN ARCHITECTURAL WHITE TOKENS
      ======================================================================== */
-  --bg-canvas: oklch(98.4% 0.005 84);
-  --bg-pure: oklch(99.7% 0.002 90);
-  --bg-stone: oklch(95.4% 0.010 80);
-  --bg-ink-card: oklch(16% 0.014 258);
+  --bg-canvas: oklch(99.3% 0.002 255);
+  --bg-pure: oklch(100% 0 0);
+  --bg-stone: oklch(96.6% 0.006 255);
+  --bg-ink-card: oklch(14.5% 0.018 260);
 
-  --ink-primary: oklch(15.5% 0.015 260);
-  --ink-secondary: oklch(39% 0.014 260);
-  --ink-muted: oklch(52% 0.011 260);
+  --ink-primary: oklch(14.5% 0.016 260);
+  --ink-secondary: oklch(38% 0.016 258);
+  --ink-muted: oklch(50% 0.012 256);
 
-  /* Sculptural Terracotta-Vermilion & Burnished Brass */
-  --accent-vermilion: oklch(51% 0.195 28);
-  --accent-vermilion-soft: color-mix(in oklch, var(--accent-vermilion) 11%, transparent);
-  --accent-bronze: oklch(64% 0.11 72);
-  --accent-bronze-soft: color-mix(in oklch, var(--accent-bronze) 14%, transparent);
+  /* International Klein Cobalt & Anodized Steel-Platinum */
+  --accent-vermilion: oklch(46% 0.215 262);
+  --accent-vermilion-soft: color-mix(in oklch, var(--accent-vermilion) 10%, transparent);
+  --accent-bronze: oklch(54% 0.095 250);
+  --accent-bronze-soft: color-mix(in oklch, var(--accent-bronze) 12%, transparent);
 
   /* Architectural Hairlines & Glass */
-  --hairline: oklch(88% 0.010 82);
-  --hairline-strong: oklch(78% 0.012 82);
+  --hairline: oklch(90.5% 0.006 255);
+  --hairline-strong: oklch(81% 0.010 255);
   --glass-ivory: color-mix(in oklch, var(--bg-pure) 92%, transparent);
   --glass-border: color-mix(in oklch, var(--ink-primary) 10%, transparent);
 
@@ -89,7 +89,7 @@
 
   body {
     background-color: var(--bg-canvas);
-    background-image: radial-gradient(oklch(22% 0.02 70 / 0.036) 0.7px, transparent 0.7px);
+    background-image: radial-gradient(oklch(22% 0.02 258 / 0.036) 0.7px, transparent 0.7px);
     background-size: 24px 24px;
     color: var(--ink-primary);
     overflow-x: clip;
@@ -117,11 +117,11 @@
   }
 }
 
-/* Static radial sunlit ambiance (zero per-frame gradient repaints) */
+/* Static radial porcelain daylight ambiance (zero per-frame gradient repaints) */
 .sunlit-aura {
   background:
-    radial-gradient(ellipse 68% 54% at 72% 38%, oklch(94.5% 0.028 40 / 0.28), transparent 72%),
-    radial-gradient(ellipse 60% 50% at 22% 68%, oklch(96.5% 0.018 78 / 0.36), transparent 70%);
+    radial-gradient(ellipse 68% 54% at 72% 38%, oklch(94% 0.026 258 / 0.34), transparent 72%),
+    radial-gradient(ellipse 60% 50% at 22% 68%, oklch(96.5% 0.016 240 / 0.38), transparent 70%);
 }
 
 /* ========================================================================

@@ -110,7 +110,7 @@ export function PhilosophySection() {
                   <div
                     className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border px-4 py-2.5"
                     style={{
-                      backgroundColor: 'oklch(99.6% 0.002 90 / 0.94)',
+                      backgroundColor: 'oklch(100% 0 0 / 0.94)',
                       borderColor: 'var(--hairline)',
                     }}
                   >

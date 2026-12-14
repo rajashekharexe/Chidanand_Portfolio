@@ -85,7 +85,7 @@ export function LiteraryCanonSection() {
                   >
                     <span
                       className="block whitespace-nowrap font-editorial-mono text-[10px] uppercase tracking-wider"
-                      style={{ color: isSelected ? 'oklch(82% 0.08 45)' : 'var(--accent-vermilion)' }}
+                      style={{ color: isSelected ? 'oklch(82% 0.10 255)' : 'var(--accent-vermilion)' }}
                     >
                       {levelShort} · {yearShort}
                     </span>
@@ -94,7 +94,7 @@ export function LiteraryCanonSection() {
                     </span>
                     <span
                       className="mt-0.5 block truncate text-xs"
-                      style={{ color: isSelected ? 'oklch(85% 0.01 90)' : 'var(--ink-muted)' }}
+                      style={{ color: isSelected ? 'oklch(86% 0.01 255)' : 'var(--ink-muted)' }}
                     >
                       {item.work}
                     </span>

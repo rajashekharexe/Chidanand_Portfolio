@@ -73,8 +73,8 @@ export function HeroWebGLCanvas() {
           void main() {
             float edgeFade = smoothstep(0.0, 0.22, vUv.x) * smoothstep(1.0, 0.78, vUv.x) *
                              smoothstep(0.0, 0.22, vUv.y) * smoothstep(1.0, 0.78, vUv.y);
-            vec3 bronze = vec3(0.56, 0.44, 0.31);
-            vec3 vermilion = vec3(0.76, 0.25, 0.15);
+            vec3 bronze = vec3(0.46, 0.54, 0.66);
+            vec3 vermilion = vec3(0.11, 0.31, 0.85);
             float crest = smoothstep(-0.32, 0.48, vElevation);
             vec3 col = mix(bronze, vermilion, crest * 0.58);
             float alpha = (0.044 + crest * 0.068) * edgeFade;
@@ -93,7 +93,7 @@ export function HeroWebGLCanvas() {
 
       const torusGeo = new THREE.TorusKnotGeometry(1.45, 0.011, 140, 10, 2, 3);
       const torusMat = new THREE.MeshBasicMaterial({
-        color: new THREE.Color('#9c7a52'),
+        color: new THREE.Color('#64748b'),
         transparent: true,
         opacity: 0.2,
       });
@@ -104,7 +104,7 @@ export function HeroWebGLCanvas() {
       // Secondary delicate vermilion orbital halo
       const haloGeo = new THREE.TorusGeometry(2.05, 0.006, 8, 120);
       const haloMat = new THREE.MeshBasicMaterial({
-        color: new THREE.Color('#b84b31'),
+        color: new THREE.Color('#1d4ed8'),
         transparent: true,
         opacity: 0.14,
       });
@@ -123,7 +123,7 @@ export function HeroWebGLCanvas() {
       const pGeo = new THREE.BufferGeometry();
       pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
       const pMat = new THREE.PointsMaterial({
-        color: '#b84b31',
+        color: '#1d4ed8',
         size: 0.032,
         transparent: true,
         opacity: 0.28,

@@ -190,7 +190,7 @@ export function CoursesBentoSection() {
                     className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                     style={{
                       background:
-                        'radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), oklch(62% 0.12 32 / 0.08), transparent 70%)',
+                        'radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), oklch(50% 0.18 262 / 0.08), transparent 70%)',
                     }}
                   />
                   <div className="relative z-10">

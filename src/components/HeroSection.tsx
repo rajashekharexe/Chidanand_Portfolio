@@ -273,7 +273,7 @@ export function HeroSection({ ready, onOpenDossier }: HeroSectionProps) {
               <div
                 className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between rounded-2xl border px-3.5 py-2.5"
                 style={{
-                  backgroundColor: 'oklch(99.6% 0.002 90 / 0.94)',
+                  backgroundColor: 'oklch(100% 0 0 / 0.94)',
                   borderColor: 'color-mix(in oklch, var(--bg-pure) 55%, transparent)',
                 }}
               >
