@@ -6,6 +6,7 @@ import { BookOpen, Check, Copy, Feather, Sparkles } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { KineticHeading } from './KineticHeading';
 import { TiltFrame } from './TiltFrame';
+import { useToast } from './ToastProvider';
 import { soundEngine } from '../utils/soundEngine';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -13,6 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
 export function LiteraryCanonSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const constellationGroupRef = useRef<SVGGElement>(null);
+  const { showToast } = useToast();
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [copiedCitation, setCopiedCitation] = useState(false);
   const authors = PORTFOLIO_DATA.literaryCanon;
@@ -89,6 +91,7 @@ export function LiteraryCanonSection() {
       await navigator.clipboard.writeText(citation);
       soundEngine.playChord([587.33, 739.99], 0.14);
       setCopiedCitation(true);
+      showToast('MLA Citation Copied', `${activeAuthor.author} · ${activeAuthor.date}`);
       window.setTimeout(() => setCopiedCitation(false), 2200);
     } catch {
       setCopiedCitation(false);

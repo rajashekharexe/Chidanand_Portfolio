@@ -5,6 +5,7 @@ import { ArrowUp, Check, Copy, FileText, Globe2, Mail, MapPin, Phone, Send } fro
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { MagneticButton } from './MagneticButton';
 import { useSmoothScroll } from './SmoothScroll';
+import { useToast } from './ToastProvider';
 import { KineticHeading } from './KineticHeading';
 import { soundEngine } from '../utils/soundEngine';
 
@@ -18,6 +19,7 @@ export function ContactAtelierSection({ onOpenDossier }: ContactAtelierSectionPr
   const footerRef = useRef<HTMLElement>(null);
   const signatureRef = useRef<HTMLParagraphElement>(null);
   const { scrollTo } = useSmoothScroll();
+  const { showToast } = useToast();
   const [copied, setCopied] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [istTime, setIstTime] = useState('');
@@ -93,6 +95,7 @@ export function ContactAtelierSection({ onOpenDossier }: ContactAtelierSectionPr
       await navigator.clipboard.writeText(PORTFOLIO_DATA.identity.email);
       soundEngine.playChime(659.25, 0.1);
       setCopied(true);
+      showToast('Faculty Email Copied', PORTFOLIO_DATA.identity.email);
       setTimeout(() => setCopied(false), 2400);
     } catch {
       setCopied(false);
@@ -275,6 +278,23 @@ export function ContactAtelierSection({ onOpenDossier }: ContactAtelierSectionPr
                     >
                       Open in Mail App →
                     </a>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const formatted = `To: ${PORTFOLIO_DATA.identity.email}\nSubject: [${formState.purpose}] from ${formState.name}\n\n${formState.message}`;
+                        try {
+                          await navigator.clipboard.writeText(formatted);
+                          soundEngine.playChime(659.25, 0.1);
+                          showToast('Formatted Note Copied', 'Ready to paste into email or WhatsApp');
+                        } catch {
+                          // ignore clipboard errors
+                        }
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--hairline-strong)] px-4 py-2.5 text-xs font-medium uppercase tracking-wider transition-colors hover:bg-[var(--bg-stone)]"
+                    >
+                      <Copy className="h-3.5 w-3.5" />
+                      <span>Copy Note</span>
+                    </button>
                     <button
                       type="button"
                       onClick={() => {

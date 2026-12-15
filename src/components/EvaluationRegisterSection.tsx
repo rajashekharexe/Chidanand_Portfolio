@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ClipboardCheck, Download, Plus, Printer, Search, Trash2, UserPlus } from 'lucide-react';
 import { KineticHeading } from './KineticHeading';
+import { useToast } from './ToastProvider';
 import { soundEngine } from '../utils/soundEngine';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -44,6 +45,7 @@ function loadSavedEvaluations(): EvaluationRecord[] {
 
 export function EvaluationRegisterSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const { showToast } = useToast();
   const [evaluations, setEvaluations] = useState<EvaluationRecord[]>(() => loadSavedEvaluations());
   const [courseFilter, setCourseFilter] = useState<'All' | 'BBA' | 'BCA'>('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -224,6 +226,7 @@ export function EvaluationRegisterSection() {
     };
 
     setEvaluations((prev) => [...prev, nextRecord]);
+    showToast('Student Record Added', `${nextRecord.name} · ${nextRecord.course} ${nextRecord.subject}`);
     setStudentName('');
     setRegisterNumber('');
     setIaFirst('');
@@ -236,9 +239,8 @@ export function EvaluationRegisterSection() {
   };
 
   const addSampleStudent = () => {
-    soundEngine.playTick();
-    setEvaluations((prev) => [
-      ...prev,
+    soundEngine.playChord([523.25, 659.25, 783.99], 0.14);
+    const sampleCohort: EvaluationRecord[] = [
       {
         course: 'BBA',
         subject: 'English-I',
@@ -250,9 +252,50 @@ export function EvaluationRegisterSection() {
         iaNotes: 4.5,
         iaAttendance: 5,
         iaBehaviour: 5,
-        theory: 58,
+        theory: 63,
       },
-    ]);
+      {
+        course: 'BCA',
+        subject: 'English-I',
+        name: 'Rohan Deshpande (Sample)',
+        registerNumber: 'U15KZ25C0014',
+        iaFirst: 4.5,
+        iaSecond: 4,
+        iaAssignment: 4.5,
+        iaNotes: 4,
+        iaAttendance: 4.5,
+        iaBehaviour: 4.5,
+        theory: 54,
+      },
+      {
+        course: 'BBA',
+        subject: 'English-III',
+        name: 'Sneha Kulkarni (Sample)',
+        registerNumber: 'U15KZ24S0028',
+        iaFirst: 5,
+        iaSecond: 5,
+        iaAssignment: 5,
+        iaNotes: 4.5,
+        iaAttendance: 5,
+        iaBehaviour: 5,
+        theory: 61,
+      },
+      {
+        course: 'BCA',
+        subject: 'English-III',
+        name: 'Kiran Patil (Sample)',
+        registerNumber: 'U15KZ24C0042',
+        iaFirst: 3.5,
+        iaSecond: 4,
+        iaAssignment: 4,
+        iaNotes: 3.5,
+        iaAttendance: 4,
+        iaBehaviour: 4,
+        theory: 44,
+      },
+    ];
+    setEvaluations((prev) => [...prev, ...sampleCohort]);
+    showToast('Sample Cohort Loaded', '4 BBA & BCA illustrative records added');
   };
 
   const handleDelete = (originalIdx: number) => {
@@ -309,6 +352,7 @@ export function EvaluationRegisterSection() {
     link.download = 'chidanand-navi-evaluation-register.csv';
     link.click();
     URL.revokeObjectURL(url);
+    showToast('CSV Markbook Exported', `${evaluations.length} student records downloaded`);
   };
 
   return (
@@ -598,7 +642,7 @@ export function EvaluationRegisterSection() {
                   className="inline-flex items-center gap-1.5 rounded-full border border-[var(--hairline-strong)] bg-[var(--bg-pure)] px-4 py-2.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--ink-primary)] hover:text-[var(--ink-primary)]"
                 >
                   <UserPlus className="h-3.5 w-3.5" />
-                  <span>Add Sample Entry</span>
+                  <span>Load Sample Cohort (4)</span>
                 </button>
               )}
 
@@ -674,8 +718,19 @@ export function EvaluationRegisterSection() {
                   : 'No entries match your current filter.'}
               </p>
               <p className="mt-1 text-sm" style={{ color: 'var(--ink-muted)' }}>
-                Add a student above (or click &ldquo;Add Sample Entry&rdquo;) to watch IA totals, grand marks, and grades calculate live.
+                Add a student above—or load an illustrative 4-student BBA/BCA cohort—to inspect live IA totals, grade distribution, and CSV export.
               </p>
+              {evaluations.length === 0 && (
+                <button
+                  type="button"
+                  onClick={addSampleStudent}
+                  data-cursor="DEMO"
+                  className="mt-5 inline-flex items-center gap-2 rounded-full border border-[var(--accent-vermilion)] bg-[var(--accent-vermilion-soft)] px-5 py-2.5 text-xs font-medium tracking-wide text-[var(--accent-vermilion)] transition-colors hover:bg-[var(--accent-vermilion)] hover:text-[var(--bg-pure)]"
+                >
+                  <UserPlus className="h-3.5 w-3.5" />
+                  <span>Load Sample BBA &amp; BCA Cohort</span>
+                </button>
+              )}
             </div>
           ) : (
             <div className="overflow-x-auto" data-lenis-prevent>

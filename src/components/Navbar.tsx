@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Menu, Volume2, VolumeX, X } from 'lucide-react';
+import { ArrowUpRight, Menu, Search, Volume2, VolumeX, X } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { useSmoothScroll } from './SmoothScroll';
+import { useToast } from './ToastProvider';
 import { MagneticButton } from './MagneticButton';
 import { soundEngine } from '../utils/soundEngine';
 
 interface NavbarProps {
   onOpenDossier: () => void;
+  onOpenCommand: () => void;
 }
 
 const NAV_LINKS = [
@@ -18,8 +20,9 @@ const NAV_LINKS = [
   { id: 'register', label: 'Register', index: '05' },
 ];
 
-export function Navbar({ onOpenDossier }: NavbarProps) {
+export function Navbar({ onOpenDossier, onOpenCommand }: NavbarProps) {
   const { activeSection, scrollTo, setLocked, subscribeScroll } = useSmoothScroll();
+  const { showToast } = useToast();
   const progressBarRef = useRef<HTMLDivElement>(null);
   const scrolledRef = useRef(false);
   const [scrolled, setScrolled] = useState(false);
@@ -52,6 +55,10 @@ export function Navbar({ onOpenDossier }: NavbarProps) {
     const next = !soundOn;
     setSoundOn(next);
     soundEngine.setEnabled(next);
+    showToast(
+      next ? 'Interface Acoustics On' : 'Interface Acoustics Muted',
+      next ? 'Subtle tactile chimes enabled' : 'Silent mode restored'
+    );
   };
 
   const handleNav = (id: string) => {
@@ -150,22 +157,39 @@ export function Navbar({ onOpenDossier }: NavbarProps) {
                       <span className="font-editorial-mono text-[9.5px] opacity-50">{item.index}</span>
                       <span>{item.label}</span>
                     </button>
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full transition-all duration-300"
-                      style={{
-                        backgroundColor: 'var(--accent-vermilion)',
-                        opacity: isActive ? 1 : 0,
-                        transform: isActive ? 'scale(1)' : 'scale(0)',
-                      }}
-                    />
+                    {isActive && (
+                      <motion.span
+                        layoutId="navbar-active-dot"
+                        aria-hidden="true"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                        className="pointer-events-none absolute -bottom-1 left-1/2 h-1 w-3.5 -translate-x-1/2 rounded-full"
+                        style={{ backgroundColor: 'var(--accent-vermilion)' }}
+                      />
+                    )}
                   </li>
                 );
               })}
             </ul>
 
-            {/* Right: Balanced Utility Controls + Acoustic Equalizer + Single Dark CTA Pill */}
-            <div className="flex items-center gap-3 sm:gap-4">
+            {/* Right: Balanced Utility Controls + Quick Finder + Acoustic Equalizer + Single Dark CTA Pill */}
+            <div className="flex items-center gap-2.5 sm:gap-3.5">
+              <button
+                type="button"
+                onClick={onOpenCommand}
+                aria-label="Open Academic Quick Finder"
+                title="Search courses, papers & CV (Ctrl+K)"
+                data-cursor="SEARCH"
+                className="inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 font-editorial-mono text-[10.5px] transition-colors hover:border-[var(--ink-primary)] hover:text-[var(--ink-primary)]"
+                style={{
+                  borderColor: 'var(--hairline)',
+                  backgroundColor: 'var(--bg-canvas)',
+                  color: 'var(--ink-secondary)',
+                }}
+              >
+                <Search className="h-3.5 w-3.5" style={{ color: 'var(--accent-vermilion)' }} />
+                <span className="hidden tracking-wider xl:inline">⌘K</span>
+              </button>
+
               <button
                 type="button"
                 onClick={toggleSound}
@@ -274,6 +298,22 @@ export function Navbar({ onOpenDossier }: NavbarProps) {
                   </span>
                 </motion.button>
               ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onOpenCommand();
+                }}
+                className="flex items-baseline gap-4 border-b pb-3 text-left"
+                style={{ borderColor: 'var(--hairline)' }}
+              >
+                <span className="font-editorial-mono text-xs" style={{ color: 'var(--accent-vermilion)' }}>
+                  ⌘K
+                </span>
+                <span className="font-editorial-serif text-4xl font-medium italic text-[var(--ink-primary)]">
+                  Search Academic Index
+                </span>
+              </button>
               <button
                 type="button"
                 onClick={() => {
